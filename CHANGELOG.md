@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Rebranded as MyTraceLight (based on upstream 0.49.6)
+
 ## 0.49.6
 
 ### Fixes
