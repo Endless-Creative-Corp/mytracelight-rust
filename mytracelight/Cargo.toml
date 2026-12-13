@@ -1,0 +1,123 @@
+[package]
+name = "mytracelight"
+version = "0.49.6"
+authors = { workspace = true }
+license = "MIT"
+readme = "README.md"
+repository = { workspace = true }
+homepage = { workspace = true }
+description = """
+MyTraceLight (mytracelight.my.id) client for Rust.
+"""
+edition = { workspace = true }
+rust-version = { workspace = true }
+autoexamples = true
+
+# To build locally:
+# RUSTDOCFLAGS="--cfg doc_cfg" cargo +nightly doc --all-features --open
+[package.metadata.docs.rs]
+all-features = true
+# Defines the configuration attribute `doc_cfg` in order to expose feature-gated docs.
+rustdoc-args = ["--cfg", "doc_cfg"]
+
+[features]
+default = [
+    "backtrace",
+    "contexts",
+    "debug-images",
+    "logs",
+    "metrics",
+    "panic",
+    "transport",
+    "release-health",
+]
+
+# default integrations
+backtrace = ["mytracelight-backtrace", "mytracelight-tracing?/backtrace"]
+contexts = ["mytracelight-contexts"]
+panic = ["mytracelight-panic"]
+# other integrations
+anyhow = ["mytracelight-anyhow"]
+actix = ["mytracelight-actix"]
+debug-images = ["mytracelight-debug-images"]
+log = ["mytracelight-log"]
+minidump = ["dep:mytracelight-minidump"]
+slog = ["mytracelight-slog"]
+tower = ["mytracelight-tower"]
+tower-http = ["tower", "mytracelight-tower/http"]
+tower-axum-matched-path = ["tower-http", "mytracelight-tower/axum-matched-path"]
+tracing = ["mytracelight-tracing"]
+opentelemetry = ["mytracelight-opentelemetry"]
+# other features
+test = ["mytracelight-core/test"]
+release-health = ["mytracelight-core/release-health", "mytracelight-actix?/release-health"]
+logs = ["mytracelight-core/logs", "mytracelight-tracing?/logs", "mytracelight-log?/logs"]
+metrics = ["mytracelight-core/metrics"]
+# Deprecated no-op feature, to be removed in the next breaking release
+# (https://github.com/enrichoalkalas01/mytracelight-rust/issues/1387).
+serde_json = []
+# transports
+transport = ["reqwest", "native-tls"]
+reqwest = ["dep:reqwest", "httpdate", "tokio"]
+curl = ["dep:curl", "httpdate"]
+ureq = ["dep:ureq", "httpdate"]
+# transport settings
+native-tls = [
+    "dep:native-tls",
+    "reqwest?/native-tls-no-alpn",
+    "ureq?/native-tls",
+]
+rustls = ["dep:rustls", "reqwest?/rustls", "ureq?/rustls"]
+rustls-no-provider = ["dep:rustls", "reqwest?/rustls-no-provider", "ureq?/rustls"]
+embedded-svc-http = ["dep:embedded-svc", "dep:esp-idf-svc"]
+
+[dependencies]
+mytracelight-core = { workspace = true, features = ["client"] }
+mytracelight-anyhow = { workspace = true, optional = true }
+mytracelight-actix = { workspace = true, optional = true }
+mytracelight-backtrace = { workspace = true, optional = true }
+mytracelight-contexts = { workspace = true, optional = true }
+mytracelight-debug-images = { workspace = true, optional = true }
+mytracelight-log = { workspace = true, optional = true }
+mytracelight-panic = { workspace = true, optional = true }
+mytracelight-slog = { workspace = true, optional = true }
+mytracelight-tower = { workspace = true, optional = true }
+mytracelight-tracing = { workspace = true, optional = true }
+mytracelight-opentelemetry = { workspace = true, optional = true }
+reqwest = { workspace = true, features = ["blocking", "json"], optional = true }
+curl = { workspace = true, optional = true }
+httpdate = { workspace = true, optional = true }
+tokio = { workspace = true, features = ["rt"], optional = true }
+ureq = { workspace = true, optional = true }
+native-tls = { workspace = true, optional = true }
+rustls = { workspace = true, optional = true }
+embedded-svc = { workspace = true, optional = true }
+# `minidumper-child` only builds on these platforms, so gate the optional
+# dependency. On other targets the `minidump` feature resolves to nothing.
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
+mytracelight-minidump = { workspace = true, optional = true }
+[target.'cfg(target_os = "espidf")'.dependencies]
+esp-idf-svc = { workspace = true, optional = true }
+
+[dev-dependencies]
+mytracelight-anyhow = { workspace = true }
+mytracelight-log = { workspace = true }
+mytracelight-slog = { workspace = true }
+mytracelight-tower = { workspace = true, features = ["http"] }
+mytracelight-tracing = { workspace = true }
+actix-web = { workspace = true }
+anyhow = { workspace = true }
+http = { workspace = true }
+log = { workspace = true, features = ["std"] }
+pretty_env_logger = { workspace = true }
+slog = { workspace = true }
+tokio = { workspace = true, features = ["macros"] }
+tower = { workspace = true, features = ["util"] }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["fmt", "tracing-log"] }
+
+[lints]
+workspace = true
+
+[build-dependencies]
+cfg_aliases = { workspace = true }

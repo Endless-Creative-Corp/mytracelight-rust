@@ -1,27 +1,27 @@
 [workspace]
 resolver = "2"
 members = [
-    "sentry",
-    "sentry-actix",
-    "sentry-anyhow",
-    "sentry-backtrace",
-    "sentry-contexts",
-    "sentry-core",
-    "sentry-debug-images",
-    "sentry-log",
-    "sentry-minidump",
-    "sentry-opentelemetry",
-    "sentry-panic",
-    "sentry-slog",
-    "sentry-tower",
-    "sentry-tracing",
-    "sentry-types",
+    "mytracelight",
+    "mytracelight-actix",
+    "mytracelight-anyhow",
+    "mytracelight-backtrace",
+    "mytracelight-contexts",
+    "mytracelight-core",
+    "mytracelight-debug-images",
+    "mytracelight-log",
+    "mytracelight-minidump",
+    "mytracelight-opentelemetry",
+    "mytracelight-panic",
+    "mytracelight-slog",
+    "mytracelight-tower",
+    "mytracelight-tracing",
+    "mytracelight-types",
 ]
 
 [workspace.package]
-authors = ["Sentry <hello@sentry.io>"]
-repository = "https://github.com/getsentry/sentry-rust"
-homepage = "https://sentry.io/welcome/"
+authors = ["MyTraceLight <hello@mytracelight.my.id>"]
+repository = "https://github.com/enrichoalkalas01/mytracelight-rust"
+homepage = "https://mytracelight.my.id/welcome/"
 edition = "2021"
 rust-version = "1.89"
 
@@ -74,21 +74,21 @@ rstest = "0.25.0"
 rustc_version = "0.4.0"
 rustls = { version = "0.23.45", default-features = false }
 sadness-generator = "0.7"
-sentry = { version = "0.49.6", path = "sentry", default-features = false }
-sentry-actix = { version = "0.49.6", path = "sentry-actix", default-features = false }
-sentry-anyhow = { version = "0.49.6", path = "sentry-anyhow", default-features = false, features = ["backtrace"] }
-sentry-backtrace = { version = "0.49.6", path = "sentry-backtrace", default-features = false }
-sentry-contexts = { version = "0.49.6", path = "sentry-contexts", default-features = false }
-sentry-core = { version = "0.49.6", path = "sentry-core", default-features = false }
-sentry-debug-images = { version = "0.49.6", path = "sentry-debug-images", default-features = false }
-sentry-log = { version = "0.49.6", path = "sentry-log", default-features = false }
-sentry-minidump = { version = "0.49.6", path = "sentry-minidump", default-features = false }
-sentry-opentelemetry = { version = "0.49.6", path = "sentry-opentelemetry", default-features = false }
-sentry-panic = { version = "0.49.6", path = "sentry-panic", default-features = false }
-sentry-slog = { version = "0.49.6", path = "sentry-slog", default-features = false }
-sentry-tower = { version = "0.49.6", path = "sentry-tower", default-features = false }
-sentry-tracing = { version = "0.49.6", path = "sentry-tracing", default-features = false }
-sentry-types = { version = "0.49.6", path = "sentry-types", default-features = false, features = ["protocol"] }
+mytracelight = { version = "0.49.6", path = "mytracelight", default-features = false }
+mytracelight-actix = { version = "0.49.6", path = "mytracelight-actix", default-features = false }
+mytracelight-anyhow = { version = "0.49.6", path = "mytracelight-anyhow", default-features = false, features = ["backtrace"] }
+mytracelight-backtrace = { version = "0.49.6", path = "mytracelight-backtrace", default-features = false }
+mytracelight-contexts = { version = "0.49.6", path = "mytracelight-contexts", default-features = false }
+mytracelight-core = { version = "0.49.6", path = "mytracelight-core", default-features = false }
+mytracelight-debug-images = { version = "0.49.6", path = "mytracelight-debug-images", default-features = false }
+mytracelight-log = { version = "0.49.6", path = "mytracelight-log", default-features = false }
+mytracelight-minidump = { version = "0.49.6", path = "mytracelight-minidump", default-features = false }
+mytracelight-opentelemetry = { version = "0.49.6", path = "mytracelight-opentelemetry", default-features = false }
+mytracelight-panic = { version = "0.49.6", path = "mytracelight-panic", default-features = false }
+mytracelight-slog = { version = "0.49.6", path = "mytracelight-slog", default-features = false }
+mytracelight-tower = { version = "0.49.6", path = "mytracelight-tower", default-features = false }
+mytracelight-tracing = { version = "0.49.6", path = "mytracelight-tracing", default-features = false }
+mytracelight-types = { version = "0.49.6", path = "mytracelight-types", default-features = false, features = ["protocol"] }
 serde = "1.0.117"
 serde_json = "1.0.48"
 slog = "2.5.2"

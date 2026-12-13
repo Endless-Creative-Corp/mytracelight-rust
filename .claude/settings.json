@@ -21,8 +21,8 @@
       "Bash(gh run list:*)",
       "Bash(gh run logs:*)",
       "Bash(gh repo view:*)",
-      "WebFetch(domain:docs.sentry.io)",
-      "WebFetch(domain:develop.sentry.dev)",
+      "WebFetch(domain:docs.mytracelight.my.id)",
+      "WebFetch(domain:docs.mytracelight.my.id/develop)",
       "Bash(grep:*)"
     ],
     "deny": []

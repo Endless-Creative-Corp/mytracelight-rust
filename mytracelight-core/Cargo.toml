@@ -1,0 +1,53 @@
+[package]
+name = "mytracelight-core"
+version = "0.49.6"
+authors = { workspace = true }
+license = "MIT"
+readme = "README.md"
+repository = { workspace = true }
+homepage = { workspace = true }
+description = """
+Core MyTraceLight library used for instrumentation and integration development.
+"""
+edition = { workspace = true }
+rust-version = { workspace = true }
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[bench]]
+name = "scope_benchmark"
+harness = false
+
+[features]
+default = []
+client = ["rand"]
+test = ["client", "release-health"]
+release-health = []
+logs = []
+metrics = []
+# Deprecated no-op features, to be removed in the next breaking release
+# (https://github.com/enrichoalkalas01/mytracelight-rust/issues/1386).
+log = []
+uuid = []
+
+[dependencies]
+rand = { workspace = true, optional = true }
+mytracelight-types = { workspace = true }
+serde_json = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+# Because we re-export all the public API in `mytracelight`, we actually run all the
+# doctests using the `mytracelight` crate. This also takes care of the doctest
+# limitation documented in https://github.com/rust-lang/rust/issues/45599.
+mytracelight = { workspace = true, features = ["test", "transport", "metrics"] }
+anyhow = { workspace = true }
+criterion = { workspace = true }
+futures = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros"] }

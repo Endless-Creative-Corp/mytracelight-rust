@@ -6,4 +6,4 @@ cd "$SCRIPT_DIR"/..
 
 NEW_VERSION="${1}"
 
-find sentry* -name Cargo.toml -execdir ../scripts/generate-readme.sh "$NEW_VERSION" \;
+find mytracelight* -name Cargo.toml -execdir ../scripts/generate-readme.sh "$NEW_VERSION" \;

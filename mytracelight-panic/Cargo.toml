@@ -1,0 +1,23 @@
+[package]
+name = "mytracelight-panic"
+version = "0.49.6"
+authors = { workspace = true }
+license = "MIT"
+readme = "README.md"
+repository = { workspace = true }
+homepage = { workspace = true }
+description = """
+MyTraceLight integration for capturing panics.
+"""
+edition = { workspace = true }
+rust-version = { workspace = true }
+
+[lints]
+workspace = true
+
+[dependencies]
+mytracelight-core = { workspace = true, features = ["client"] }
+mytracelight-backtrace = { workspace = true }
+
+[dev-dependencies]
+mytracelight = { workspace = true, features = ["test"] }

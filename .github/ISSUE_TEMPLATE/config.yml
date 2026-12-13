@@ -1,9 +1,9 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Join Sentry Discord
-    url: https://discord.com/invite/sentry
-    about: A place to talk about SDK development and other Sentry related topics. It's not meant as a support channel.
+  - name: Join MyTraceLight Discord
+    url: https://discord.com/invite/mytracelight
+    about: A place to talk about SDK development and other MyTraceLight related topics. It's not meant as a support channel.
   - name: Support Request
-    url: https://sentry.io/support
+    url: https://mytracelight.my.id/support
     about: Use our dedicated support channel for paid accounts.
 

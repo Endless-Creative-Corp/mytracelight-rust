@@ -1,0 +1,34 @@
+[package]
+name = "mytracelight-contexts"
+version = "0.49.6"
+authors = { workspace = true }
+license = "MIT"
+readme = "README.md"
+repository = { workspace = true }
+homepage = { workspace = true }
+description = """
+MyTraceLight integration for os, device, and rust contexts.
+"""
+build = "build.rs"
+edition = { workspace = true }
+rust-version = { workspace = true }
+
+[lints]
+workspace = true
+
+[dependencies]
+mytracelight-core = { workspace = true }
+libc = { workspace = true }
+hostname = { workspace = true }
+
+[target."cfg(not(windows))".dependencies]
+uname = { workspace = true }
+
+[target."cfg(windows)".dependencies]
+os_info = { workspace = true }
+
+[build-dependencies]
+rustc_version = { workspace = true }
+
+[dev-dependencies]
+mytracelight = { workspace = true, features = ["test"] }
