@@ -20,8 +20,8 @@ members = [
 
 [workspace.package]
 authors = ["MyTraceLight <hello@mytracelight.my.id>"]
-repository = "https://github.com/enrichoalkalas01/mytracelight-rust"
-homepage = "https://mytracelight.my.id/welcome/"
+repository = "https://github.com/Endless-Creative-Corp/mytracelight-rust"
+homepage = "https://mytracelight.my.id"
 edition = "2021"
 rust-version = "1.89"
 

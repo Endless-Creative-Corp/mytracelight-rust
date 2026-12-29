@@ -35,7 +35,7 @@ url = { workspace = true, optional = true }
 [dev-dependencies]
 anyhow = { workspace = true }
 prost = { workspace = true }
-mytracelight = { workspace = true, features = ["test"] }
+mytracelight = { path = "../mytracelight", default-features = false, features = ["test"] }
 mytracelight-anyhow = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 tonic = { workspace = true, features = ["transport"] }

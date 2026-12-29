@@ -2,7 +2,7 @@
 //!
 //! <https://docs.mytracelight.my.id/develop/sdk/sessions/>
 
-#![expect(clippy::arithmetic_side_effects)] // https://github.com/enrichoalkalas01/mytracelight-rust/issues/1117
+#![expect(clippy::arithmetic_side_effects)] // https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/1117
 
 #[cfg(feature = "release-health")]
 pub use session_impl::*;

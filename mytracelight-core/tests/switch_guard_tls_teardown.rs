@@ -5,7 +5,7 @@
 //! order is not guaranteed, so testing both orders increases the likelihood
 //! that a reintroduced bug is detected on a given platform.
 //!
-//! [issue #1237]: https://github.com/enrichoalkalas01/mytracelight-rust/issues/1237
+//! [issue #1237]: https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/1237
 
 use std::cell::RefCell;
 use std::sync::Arc;

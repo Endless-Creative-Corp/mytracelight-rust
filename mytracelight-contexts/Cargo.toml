@@ -31,4 +31,4 @@ os_info = { workspace = true }
 rustc_version = { workspace = true }
 
 [dev-dependencies]
-mytracelight = { workspace = true, features = ["test"] }
+mytracelight = { path = "../mytracelight", default-features = false, features = ["test"] }

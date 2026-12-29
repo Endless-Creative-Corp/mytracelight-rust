@@ -169,7 +169,7 @@ impl Client {
     /// disabled.
     pub fn with_options(mut options: ClientOptions) -> Client {
         // Create the main hub eagerly to avoid problems with the background thread
-        // See https://github.com/enrichoalkalas01/mytracelight-rust/issues/237
+        // See https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/237
         Hub::with_current(|_| {});
 
         let envelope_sender = build_envelope_sender(&options);

@@ -54,7 +54,7 @@ release-health = ["mytracelight-core/release-health", "mytracelight-actix?/relea
 logs = ["mytracelight-core/logs", "mytracelight-tracing?/logs", "mytracelight-log?/logs"]
 metrics = ["mytracelight-core/metrics"]
 # Deprecated no-op feature, to be removed in the next breaking release
-# (https://github.com/enrichoalkalas01/mytracelight-rust/issues/1387).
+# (https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/1387).
 serde_json = []
 # transports
 transport = ["reqwest", "native-tls"]

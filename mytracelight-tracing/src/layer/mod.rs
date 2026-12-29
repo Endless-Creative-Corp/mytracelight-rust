@@ -189,7 +189,7 @@ type EventMapper<S> = Box<dyn Fn(&Event, Context<'_, S>) -> EventMapping + Send 
 /// The default configuration above excludes `ERROR` events from breadcrumbs, so the order does
 /// not affect their inclusion.
 ///
-/// [open a GitHub issue]: https://github.com/enrichoalkalas01/mytracelight-rust/issues/new?template=02-improvement.yml
+/// [open a GitHub issue]: https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/new?template=02-improvement.yml
 #[deprecated(
     note = "Prefer SpanLayer::new() and LogLayer::new(); see MyTraceLightLayer docs for migration"
 )]

@@ -24,6 +24,6 @@ opentelemetry = { workspace = true }
 opentelemetry_sdk = { workspace = true, features = ["trace"] }
 
 [dev-dependencies]
-mytracelight = { workspace = true, features = ["test", "opentelemetry"] }
+mytracelight = { path = "../mytracelight", default-features = false, features = ["test", "opentelemetry"] }
 mytracelight-core = { workspace = true, features = ["test"] }
 opentelemetry_sdk = { workspace = true, features = ["trace", "testing"] }

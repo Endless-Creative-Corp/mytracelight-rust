@@ -36,7 +36,7 @@ may also be found on [MyTraceLight itself].
 
 [`mytracelight::init`]: https://docs.rs/mytracelight/0.49.6/mytracelight/fn.init.html
 [`Hub`]: https://docs.rs/mytracelight/0.49.6/mytracelight/struct.Hub.html
-[examples]: https://github.com/enrichoalkalas01/mytracelight-rust/tree/main/mytracelight/examples
+[examples]: https://github.com/Endless-Creative-Corp/mytracelight-rust/tree/main/mytracelight/examples
 [MyTraceLight itself]: https://docs.mytracelight.my.id/platforms/rust
 
 ## Integrations

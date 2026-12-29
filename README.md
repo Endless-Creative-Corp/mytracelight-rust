@@ -6,7 +6,7 @@
 
 # MyTraceLight SDK for Rust
 
-[![Build Status](https://github.com/enrichoalkalas01/mytracelight-rust/workflows/CI/badge.svg)](https://github.com/enrichoalkalas01/mytracelight-rust/actions?workflow=CI)
+[![Build Status](https://github.com/Endless-Creative-Corp/mytracelight-rust/workflows/CI/badge.svg)](https://github.com/Endless-Creative-Corp/mytracelight-rust/actions?workflow=CI)
 
 This workspace contains various crates that provide support for logging events and errors / panics to the
 [MyTraceLight](https://mytracelight.my.id/) error logging service.

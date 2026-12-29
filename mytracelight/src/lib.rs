@@ -28,7 +28,7 @@
 //!
 //! [`mytracelight::init`]: fn.init.html
 //! [`Hub`]: struct.Hub.html
-//! [examples]: https://github.com/enrichoalkalas01/mytracelight-rust/tree/main/mytracelight/examples
+//! [examples]: https://github.com/Endless-Creative-Corp/mytracelight-rust/tree/main/mytracelight/examples
 //! [MyTraceLight itself]: https://docs.mytracelight.my.id/platforms/rust
 //!
 //! # Integrations

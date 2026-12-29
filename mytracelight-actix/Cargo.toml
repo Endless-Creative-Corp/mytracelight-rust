@@ -29,5 +29,5 @@ actix-http = { workspace = true }
 [dev-dependencies]
 actix-web = { workspace = true, features = ["macros"] }
 futures = { workspace = true }
-mytracelight = { workspace = true, features = ["test"] }
+mytracelight = { path = "../mytracelight", default-features = false, features = ["test"] }
 tokio = { workspace = true, features = ["full"] }

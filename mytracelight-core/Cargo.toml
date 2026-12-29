@@ -30,7 +30,7 @@ release-health = []
 logs = []
 metrics = []
 # Deprecated no-op features, to be removed in the next breaking release
-# (https://github.com/enrichoalkalas01/mytracelight-rust/issues/1386).
+# (https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/1386).
 log = []
 uuid = []
 
@@ -44,7 +44,9 @@ url = { workspace = true }
 # Because we re-export all the public API in `mytracelight`, we actually run all the
 # doctests using the `mytracelight` crate. This also takes care of the doctest
 # limitation documented in https://github.com/rust-lang/rust/issues/45599.
-mytracelight = { workspace = true, features = ["test", "transport", "metrics"] }
+# No version: cargo drops path-only dev-dependencies when packaging, which breaks the
+# publish-time cycle core -> mytracelight -> core.
+mytracelight = { path = "../mytracelight", default-features = false, features = ["test", "transport", "metrics"] }
 anyhow = { workspace = true }
 criterion = { workspace = true }
 futures = { workspace = true }

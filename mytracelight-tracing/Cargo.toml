@@ -33,7 +33,7 @@ bitflags = { workspace = true }
 
 [dev-dependencies]
 log = { workspace = true }
-mytracelight = { workspace = true, features = ["test", "tracing"] }
+mytracelight = { path = "../mytracelight", default-features = false, features = ["test", "tracing"] }
 serde_json = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true, features = ["fmt", "registry"] }
