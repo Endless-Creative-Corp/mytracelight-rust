@@ -98,7 +98,7 @@ functionality.
 
 [MyTraceLight]: https://mytracelight.my.id/
 [`mytracelight`]: https://crates.io/crates/mytracelight
-[`test`]: https://docs.rs/mytracelight-core/0.49.6/mytracelight_core/test/index.html
+[`test`]: https://docs.rs/mytracelight-core/1.0.0/mytracelight_core/test/index.html
 
 ## Resources
 

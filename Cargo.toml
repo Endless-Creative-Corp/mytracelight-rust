@@ -74,21 +74,21 @@ rstest = "0.25.0"
 rustc_version = "0.4.0"
 rustls = { version = "0.23.45", default-features = false }
 sadness-generator = "0.7"
-mytracelight = { version = "0.49.6", path = "mytracelight", default-features = false }
-mytracelight-actix = { version = "0.49.6", path = "mytracelight-actix", default-features = false }
-mytracelight-anyhow = { version = "0.49.6", path = "mytracelight-anyhow", default-features = false, features = ["backtrace"] }
-mytracelight-backtrace = { version = "0.49.6", path = "mytracelight-backtrace", default-features = false }
-mytracelight-contexts = { version = "0.49.6", path = "mytracelight-contexts", default-features = false }
-mytracelight-core = { version = "0.49.6", path = "mytracelight-core", default-features = false }
-mytracelight-debug-images = { version = "0.49.6", path = "mytracelight-debug-images", default-features = false }
-mytracelight-log = { version = "0.49.6", path = "mytracelight-log", default-features = false }
-mytracelight-minidump = { version = "0.49.6", path = "mytracelight-minidump", default-features = false }
-mytracelight-opentelemetry = { version = "0.49.6", path = "mytracelight-opentelemetry", default-features = false }
-mytracelight-panic = { version = "0.49.6", path = "mytracelight-panic", default-features = false }
-mytracelight-slog = { version = "0.49.6", path = "mytracelight-slog", default-features = false }
-mytracelight-tower = { version = "0.49.6", path = "mytracelight-tower", default-features = false }
-mytracelight-tracing = { version = "0.49.6", path = "mytracelight-tracing", default-features = false }
-mytracelight-types = { version = "0.49.6", path = "mytracelight-types", default-features = false, features = ["protocol"] }
+mytracelight = { version = "1.0.0", path = "mytracelight", default-features = false }
+mytracelight-actix = { version = "1.0.0", path = "mytracelight-actix", default-features = false }
+mytracelight-anyhow = { version = "1.0.0", path = "mytracelight-anyhow", default-features = false, features = ["backtrace"] }
+mytracelight-backtrace = { version = "1.0.0", path = "mytracelight-backtrace", default-features = false }
+mytracelight-contexts = { version = "1.0.0", path = "mytracelight-contexts", default-features = false }
+mytracelight-core = { version = "1.0.0", path = "mytracelight-core", default-features = false }
+mytracelight-debug-images = { version = "1.0.0", path = "mytracelight-debug-images", default-features = false }
+mytracelight-log = { version = "1.0.0", path = "mytracelight-log", default-features = false }
+mytracelight-minidump = { version = "1.0.0", path = "mytracelight-minidump", default-features = false }
+mytracelight-opentelemetry = { version = "1.0.0", path = "mytracelight-opentelemetry", default-features = false }
+mytracelight-panic = { version = "1.0.0", path = "mytracelight-panic", default-features = false }
+mytracelight-slog = { version = "1.0.0", path = "mytracelight-slog", default-features = false }
+mytracelight-tower = { version = "1.0.0", path = "mytracelight-tower", default-features = false }
+mytracelight-tracing = { version = "1.0.0", path = "mytracelight-tracing", default-features = false }
+mytracelight-types = { version = "1.0.0", path = "mytracelight-types", default-features = false, features = ["protocol"] }
 serde = "1.0.117"
 serde_json = "1.0.48"
 slog = "2.5.2"

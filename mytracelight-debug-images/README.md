@@ -22,7 +22,7 @@ let integration = mytracelight_debug_images::DebugImagesIntegration::new()
     .filter(|event| event.level >= Level::Warning);
 ```
 
-[`Event`]: https://docs.rs/mytracelight-debug-images/0.49.6/mytracelight_debug_images/mytracelight_core::protocol::Event
+[`Event`]: https://docs.rs/mytracelight-debug-images/1.0.0/mytracelight_debug_images/mytracelight_core::protocol::Event
 
 ## Resources
 

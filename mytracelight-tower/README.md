@@ -103,7 +103,7 @@ feature of the `mytracelight` crate instead of the `tower` feature.
 The created transaction will automatically use the request URI as its name.
 This is sometimes not desirable in case the request URI contains unique IDs
 or similar. In this case, users should manually override the transaction name
-in the request handler using the [`Scope::set_transaction`](https://docs.rs/mytracelight-tower/0.49.6/mytracelight_tower/mytracelight_core::Scope::set_transaction)
+in the request handler using the [`Scope::set_transaction`](https://docs.rs/mytracelight-tower/1.0.0/mytracelight_tower/mytracelight_core::Scope::set_transaction)
 method.
 
 When combining both layers, take care of the ordering of both. For example

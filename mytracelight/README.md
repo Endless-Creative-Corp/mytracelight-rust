@@ -34,8 +34,8 @@ mytracelight::capture_message("Hello World!", mytracelight::Level::Info);
 More complex examples on how to use mytracelight can also be found in [examples]. Extended instructions
 may also be found on [MyTraceLight itself].
 
-[`mytracelight::init`]: https://docs.rs/mytracelight/0.49.6/mytracelight/fn.init.html
-[`Hub`]: https://docs.rs/mytracelight/0.49.6/mytracelight/struct.Hub.html
+[`mytracelight::init`]: https://docs.rs/mytracelight/1.0.0/mytracelight/fn.init.html
+[`Hub`]: https://docs.rs/mytracelight/1.0.0/mytracelight/struct.Hub.html
 [examples]: https://github.com/Endless-Creative-Corp/mytracelight-rust/tree/main/mytracelight/examples
 [MyTraceLight itself]: https://app.mytracelight.my.id/docs/platforms/rust
 
@@ -47,8 +47,8 @@ the ecosystem require a feature flag. For available integrations and how to use 
 [integrations] and [apply_defaults].
 
 [Features]: #features
-[integrations]: https://docs.rs/mytracelight/0.49.6/mytracelight/integrations/index.html
-[apply_defaults]: https://docs.rs/mytracelight/0.49.6/mytracelight/fn.apply_defaults.html
+[integrations]: https://docs.rs/mytracelight/1.0.0/mytracelight/integrations/index.html
+[apply_defaults]: https://docs.rs/mytracelight/1.0.0/mytracelight/fn.apply_defaults.html
 
 ## Minimal API
 
@@ -56,8 +56,8 @@ This crate comes fully-featured. If the goal is to instrument libraries for usag
 with mytracelight, or to extend mytracelight with a custom [`Integration`] or a [`Transport`],
 one should use the [`mytracelight-core`] crate instead.
 
-[`Integration`]: https://docs.rs/mytracelight/0.49.6/mytracelight/trait.Integration.html
-[`Transport`]: https://docs.rs/mytracelight/0.49.6/mytracelight/trait.Transport.html
+[`Integration`]: https://docs.rs/mytracelight/1.0.0/mytracelight/trait.Integration.html
+[`Transport`]: https://docs.rs/mytracelight/1.0.0/mytracelight/trait.Transport.html
 [`mytracelight-core`]: https://crates.io/crates/mytracelight-core
 
 
@@ -113,7 +113,7 @@ extra setup to function properly.
 - `test`: Enables testing support.
 
 ### Metrics
-- `metrics`: Enables [`mytracelight::metrics`](https://docs.rs/mytracelight/0.49.6/mytracelight/crate::metrics) APIs for counters, gauges, and
+- `metrics`: Enables [`mytracelight::metrics`](https://docs.rs/mytracelight/1.0.0/mytracelight/crate::metrics) APIs for counters, gauges, and
   distributions.
 
 ### Logging
