@@ -75,16 +75,16 @@
 //! ## Special span fields
 //!
 //! - `mytracelight.name` overrides the MyTraceLight span name, including when recorded after creation.
-//! - `sentry.op` overrides the MyTraceLight span operation, including when recorded after creation.
-//! - `mytracelight.trace` continues the trace from a `sentry-trace` header. It must be set when a
+//! - `mytracelight.op` overrides the MyTraceLight span operation, including when recorded after creation.
+//! - `mytracelight.trace` continues the trace from a `mytracelight-trace` header. It must be set when a
 //!   **root MyTraceLight span** is created, meaning no MyTraceLight span is active in the current scope.
 //!   Applying it to a child MyTraceLight span or recording it after creation has no effect.
 //!
 //! ```
 //! #[tracing::instrument(skip_all, fields(
 //!     mytracelight.name = "GET /payments",
-//!     sentry.op = "http.server",
-//!     mytracelight.trace = headers.get("sentry-trace").unwrap_or(&"".to_owned()),
+//!     mytracelight.op = "http.server",
+//!     mytracelight.trace = headers.get("mytracelight-trace").unwrap_or(&"".to_owned()),
 //! ))]
 //! async fn handle_request(headers: std::collections::HashMap<String, String>) {
 //!     // ...
@@ -122,8 +122,6 @@
 //! ```
 
 #![cfg_attr(doc_cfg, feature(doc_cfg))]
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 
 mod converters;
 mod layer;
@@ -136,6 +134,6 @@ pub use converters::{breadcrumb_from_event, event_from_event};
 pub use layer::*;
 
 const TAGS_PREFIX: &str = "tags.";
-const MYTRACELIGHT_OP_FIELD: &str = "sentry.op";
+const MYTRACELIGHT_OP_FIELD: &str = "mytracelight.op";
 const MYTRACELIGHT_NAME_FIELD: &str = "mytracelight.name";
 const MYTRACELIGHT_TRACE_FIELD: &str = "mytracelight.trace";

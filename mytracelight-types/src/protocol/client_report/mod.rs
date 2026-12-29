@@ -1,6 +1,4 @@
-//! Module containing types related to [Client Reports].
-//!
-//! [Client Reports]: https://docs.mytracelight.my.id/develop/sdk/telemetry/client-reports/
+//! Module containing types related to Client Reports.
 
 use std::time::SystemTime;
 
@@ -16,9 +14,7 @@ mod envelope_losses;
 mod list;
 mod relay_size;
 
-/// A [client report].
-///
-/// [client report]: https://docs.mytracelight.my.id/develop/sdk/telemetry/client-reports/
+/// A client report.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Report {
     #[serde(default = "SystemTime::now", with = "utils::ts_seconds_float")]
@@ -29,10 +25,8 @@ pub struct Report {
 indexed_enum! {
     /// The reason why a telemetry item was discarded.
     ///
-    /// Valid discard reasons are listed in the [develop docs]; this enum may only define a subset of
-    /// these data categories, but we will add further categories as we begin using them in the SDK.
-    ///
-    /// [develop docs]: https://docs.mytracelight.my.id/develop/sdk/telemetry/client-reports/#discard-reasons-1
+    /// This enum may only define a subset of the reasons that the server accepts, but we will add
+    /// further reasons as we begin using them in the SDK.
     #[derive(Debug, Serialize, Deserialize, PartialEq, Eq, Hash, Clone, Copy)]
     #[serde(rename_all = "snake_case")]
     #[non_exhaustive]
@@ -59,10 +53,8 @@ indexed_enum! {
 
     /// The category of data which was dropped.
     ///
-    /// Valid categories are listed in the [develop docs]; this enum may only define a subset of these
-    /// valid data categories, but we will add further categories as we begin using them in the SDK.
-    ///
-    /// [develop docs]: https://docs.mytracelight.my.id/develop/sdk/foundations/transport/rate-limiting/#definitions
+    /// This enum may only define a subset of the categories that the server accepts, but we will add
+    /// further categories as we begin using them in the SDK.
     #[derive(Debug, Serialize, Deserialize, PartialEq, Eq, Hash, Clone, Copy)]
     #[serde(rename_all = "snake_case")]
     #[non_exhaustive]
@@ -74,14 +66,14 @@ indexed_enum! {
         /// A transaction event.
         ///
         /// Dropped transactions should also be counted as dropped [`Span`]s: one for the
-        /// transaction root span extracted by Relay, plus one for each child span.
+        /// transaction root span extracted by the server, plus one for each child span.
         ///
         /// [`Span`]: Category::Span
         Transaction,
         /// A span.
         ///
         /// When counting spans for a dropped transaction, the quantity includes all child spans
-        /// plus one for the transaction root span extracted by Relay.
+        /// plus one for the transaction root span extracted by the server.
         Span,
         /// A quantity of attachment bytes.
         Attachment,

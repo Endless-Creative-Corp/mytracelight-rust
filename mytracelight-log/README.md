@@ -10,19 +10,19 @@ Adds support for automatic Breadcrumb, Event, and Log capturing from `log` recor
 
 The `log` crate is supported in three ways:
 - Records can be captured as MyTraceLight events. These are grouped and show up in the MyTraceLight
-  [issues](https://docs.mytracelight.my.id/product/issues/) page, representing high severity issues to be
+  issues page, representing high severity issues to be
   acted upon.
-- Records can be captured as [breadcrumbs](https://docs.mytracelight.my.id/product/issues/issue-details/breadcrumbs/).
+- Records can be captured as breadcrumbs.
   Breadcrumbs create a trail of what happened prior to an event, and are therefore sent only when
   an event is captured, either manually through e.g. `mytracelight::capture_message` or through integrations
   (e.g. the panic integration is enabled (default) and a panic happens).
-- Records can be captured as traditional [logs](https://docs.mytracelight.my.id/product/explore/logs/)
+- Records can be captured as traditional logs
   Logs can be viewed and queried in the Logs explorer.
 
 By default anything at or above `Info` is recorded as a breadcrumb and
 anything at or above `Error` is captured as error event.
 Additionally, if the `mytracelight` crate is used with the `logs` feature flag, anything at or above `Info`
-is captured as a [Structured Log](https://docs.mytracelight.my.id/product/explore/logs/).
+is captured as a Structured Log.
 
 ## Examples
 
@@ -90,6 +90,8 @@ let logger = MyTraceLightLogger::new().mapper(|record| {
 
 ## Resources
 
-License: MIT
+- [MyTraceLight Rust SDK documentation](https://app.mytracelight.my.id/docs/platforms/rust)
 
-- Follow [@mytracelight](https://x.com/mytracelight) on X for updates.
+## License
+
+Licensed under the MIT License. See LICENSE for copyright notices.

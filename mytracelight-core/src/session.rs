@@ -1,8 +1,6 @@
 //! Release Health Sessions
-//!
-//! <https://docs.mytracelight.my.id/develop/sdk/sessions/>
 
-#![expect(clippy::arithmetic_side_effects)] // https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/1117
+#![expect(clippy::arithmetic_side_effects)]
 
 #[cfg(feature = "release-health")]
 pub use session_impl::*;
@@ -131,7 +129,7 @@ mod session_impl {
         }
     }
 
-    // as defined here: https://docs.mytracelight.my.id/develop/sdk/envelopes/#size-limits
+    // The envelope protocol limits the number of session items per envelope.
     const MAX_SESSION_ITEMS: usize = 100;
     const FLUSH_INTERVAL: Duration = Duration::from_secs(60);
 
@@ -580,7 +578,9 @@ mod session_impl {
                 mytracelight::capture_error(&err);
 
                 // create a new Hub which should have the same session
-                let hub = std::sync::Arc::new(mytracelight::Hub::new_from_top(mytracelight::Hub::current()));
+                let hub = std::sync::Arc::new(mytracelight::Hub::new_from_top(
+                    mytracelight::Hub::current(),
+                ));
 
                 mytracelight::Hub::run(hub, || {
                     let err = "NaN".parse::<usize>().unwrap_err();
@@ -615,7 +615,9 @@ mod session_impl {
         #[test]
         fn test_dont_inherit_session_backwards() {
             let envelopes = capture_envelopes(|| {
-                let hub = std::sync::Arc::new(mytracelight::Hub::new_from_top(mytracelight::Hub::current()));
+                let hub = std::sync::Arc::new(mytracelight::Hub::new_from_top(
+                    mytracelight::Hub::current(),
+                ));
 
                 mytracelight::Hub::run(hub, || {
                     mytracelight::with_scope(

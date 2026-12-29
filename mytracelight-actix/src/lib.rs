@@ -67,8 +67,6 @@
 //! It is recommended to register the MyTraceLight middleware as the last, i.e. the first to be executed
 //! when processing a request, so that the rest of the processing will run with the correct Hub.
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 #![allow(clippy::type_complexity)]
 
 use std::borrow::Cow;
@@ -340,7 +338,9 @@ where
                 } else {
                     scope.set_transaction((!inner.start_transaction).then_some(&name));
                 }
-                scope.add_event_processor(move |event| Some(process_event(event, &mytracelight_req)));
+                scope.add_event_processor(move |event| {
+                    Some(process_event(event, &mytracelight_req))
+                });
                 parent_span
             });
 
@@ -443,7 +443,9 @@ fn mytracelight_request_from_http(request: &ServiceRequest, with_pii: bool) -> R
     // If PII is enabled, include the remote address
     if with_pii {
         if let Some(remote) = request.connection_info().peer_addr() {
-            mytracelight_req.env.insert("REMOTE_ADDR".into(), remote.into());
+            mytracelight_req
+                .env
+                .insert("REMOTE_ADDR".into(), remote.into());
         }
     };
 
@@ -743,10 +745,13 @@ mod tests {
                     let req = TestRequest::get()
                         .uri("/test")
                         .insert_header((
-                            "sentry-trace",
+                            "mytracelight-trace",
                             "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-1",
                         ))
-                        .insert_header(("baggage", format!("sentry-org_id={incoming_org_id}")))
+                        .insert_header((
+                            "baggage",
+                            format!("mytracelight-org_id={incoming_org_id}"),
+                        ))
                         .to_request();
                     let res = call_service(&app, req).await;
                     assert!(res.status().is_success());
@@ -792,7 +797,9 @@ mod tests {
                 #[get("/test")]
                 async fn original_transaction(_req: HttpRequest) -> Result<String, Error> {
                     // Override transaction name
-                    mytracelight::configure_scope(|scope| scope.set_transaction(Some("new_transaction")));
+                    mytracelight::configure_scope(|scope| {
+                        scope.set_transaction(Some("new_transaction"))
+                    });
                     Err(io::Error::other("Test Error").into())
                 }
 
@@ -849,7 +856,9 @@ mod tests {
         assert_eq!(envelopes.len(), 1);
 
         let mut items = envelopes[0].items();
-        if let Some(mytracelight::protocol::EnvelopeItem::SessionAggregates(aggregate)) = items.next() {
+        if let Some(mytracelight::protocol::EnvelopeItem::SessionAggregates(aggregate)) =
+            items.next()
+        {
             let aggregates = &aggregate.aggregates;
 
             assert_eq!(aggregates[0].distinct_id, None);
@@ -881,7 +890,8 @@ mod tests {
                             // the event captured outside the per-request Hub is not there
                             assert!(Hub::current().last_event_id().is_none());
 
-                            let event_id = mytracelight::capture_message("first message", Level::Error);
+                            let event_id =
+                                mytracelight::capture_message("first message", Level::Error);
 
                             srv.call(req).map(move |res| {
                                 // a different event was captured in the handler

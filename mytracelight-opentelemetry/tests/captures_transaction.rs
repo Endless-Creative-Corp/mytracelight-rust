@@ -2,12 +2,12 @@
 
 mod shared;
 
+use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 use opentelemetry::{
     global,
     trace::{Tracer, TracerProvider},
 };
 use opentelemetry_sdk::trace::SdkTracerProvider;
-use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 
 #[test]
 fn test_captures_transaction() {

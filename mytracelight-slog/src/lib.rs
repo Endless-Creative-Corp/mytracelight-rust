@@ -70,12 +70,10 @@
 //! When a `mapper` is specified, a corresponding `filter` should also be
 //! provided.
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 #![deny(unsafe_code)]
 
 mod converters;
 mod drain;
 
 pub use converters::*;
-pub use drain::{default_filter, LevelFilter, RecordMapping, MyTraceLightDrain};
+pub use drain::{default_filter, LevelFilter, MyTraceLightDrain, RecordMapping};

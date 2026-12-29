@@ -5,7 +5,9 @@ use std::sync::Arc;
 use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
-use mytracelight_core::client_report::{Reason as ClientReportReason, Recorder as ClientReportRecorder};
+use mytracelight_core::client_report::{
+    Reason as ClientReportReason, Recorder as ClientReportRecorder,
+};
 
 use super::ratelimit::{RateLimiter, RateLimitingCategory};
 use super::DEFAULT_CHANNEL_CAPACITY;
@@ -155,7 +157,9 @@ impl TransportThread {
                             send(envelope, &mut rl);
                         }
                         None => {
-                            mytracelight_debug!("Envelope was discarded due to per-item rate limits");
+                            mytracelight_debug!(
+                                "Envelope was discarded due to per-item rate limits"
+                            );
                         }
                     };
                 }

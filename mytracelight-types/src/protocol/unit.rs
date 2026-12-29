@@ -1,5 +1,4 @@
-//! Contains a [`Unit`] type, which encodes all
-//! [units we support](https://docs.mytracelight.my.id/develop/sdk/foundations/state-management/scopes/attributes/#units).
+//! Contains a [`Unit`] type, which encodes all units we support.
 //! Implementations to convert from common string types are provided.
 
 use std::borrow::Cow;

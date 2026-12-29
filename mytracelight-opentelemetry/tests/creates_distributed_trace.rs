@@ -2,6 +2,7 @@
 
 mod shared;
 
+use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 use opentelemetry::{
     global,
     propagation::TextMapPropagator,
@@ -9,7 +10,6 @@ use opentelemetry::{
     Context,
 };
 use opentelemetry_sdk::trace::SdkTracerProvider;
-use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 use std::collections::HashMap;
 
 #[test]

@@ -3,9 +3,7 @@ use std::time::{Duration, SystemTime};
 /// The time until which a rate limit is active.
 ///
 /// Updates only ever extend the timeout, so a shorter rate limit can never replace a longer
-/// one, as the [rate limiting spec] requires.
-///
-/// [rate limiting spec]: https://docs.mytracelight.my.id/develop/sdk/foundations/transport/rate-limiting/#stage-2-determine-rate-limits
+/// one, as the rate limiting spec requires.
 #[derive(Debug, Default)]
 pub(super) struct RateLimitTimeout(Option<SystemTime>);
 

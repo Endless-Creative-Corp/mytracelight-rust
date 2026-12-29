@@ -135,7 +135,9 @@ impl CurlHttpTransport {
             let mut retry_after = None;
             let mut mytracelight_header = None;
             let mut headers = curl::easy::List::new();
-            headers.append(&format!("X-Sentry-Auth: {auth}")).unwrap();
+            headers
+                .append(&format!("X-MyTraceLight-Auth: {auth}"))
+                .unwrap();
             headers.append("Expect:").unwrap();
             handle.http_headers(headers).unwrap();
             handle.upload(true).unwrap();
@@ -166,7 +168,7 @@ impl CurlHttpTransport {
                             if let Some((key, value)) = data.split_once(':') {
                                 if key.eq_ignore_ascii_case("retry-after") {
                                     *retry_after_setter = Some(value.trim().to_string());
-                                } else if key.eq_ignore_ascii_case("x-sentry-rate-limits") {
+                                } else if key.eq_ignore_ascii_case("x-mytracelight-rate-limits") {
                                     *mytracelight_header_setter = Some(value.trim().to_string());
                                 }
                             }

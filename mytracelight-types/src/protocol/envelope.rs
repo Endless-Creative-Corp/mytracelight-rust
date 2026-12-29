@@ -42,7 +42,7 @@ pub enum EnvelopeError {
     InvalidItemPayload(#[source] serde_json::Error),
 }
 
-/// The supported [MyTraceLight Envelope Headers](https://docs.mytracelight.my.id/develop/sdk/data-model/envelopes/#headers).
+/// The supported MyTraceLight Envelope Headers.
 #[derive(Clone, Default, Debug, Serialize, Deserialize, PartialEq)]
 pub struct EnvelopeHeaders {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -151,36 +151,18 @@ struct EnvelopeItemHeader {
 }
 
 /// An Envelope Item.
-///
-/// See the [documentation on Items](https://docs.mytracelight.my.id/develop/sdk/envelopes/#items)
-/// for more details.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub enum EnvelopeItem {
     /// An Event Item.
-    ///
-    /// See the [Event Item documentation](https://docs.mytracelight.my.id/develop/sdk/envelopes/#event)
-    /// for more details.
     Event(Box<Event<'static>>),
     /// A Session Item.
-    ///
-    /// See the [Session Item documentation](https://docs.mytracelight.my.id/develop/sdk/envelopes/#session)
-    /// for more details.
     SessionUpdate(SessionUpdate<'static>),
     /// A Session Aggregates Item.
-    ///
-    /// See the [Session Aggregates Item documentation](https://docs.mytracelight.my.id/develop/sdk/envelopes/#sessions)
-    /// for more details.
     SessionAggregates(SessionAggregates<'static>),
     /// A Transaction Item.
-    ///
-    /// See the [Transaction Item documentation](https://docs.mytracelight.my.id/develop/sdk/envelopes/#transaction)
-    /// for more details.
     Transaction(Box<Transaction<'static>>),
     /// An Attachment Item.
-    ///
-    /// See the [Attachment Item documentation](https://docs.mytracelight.my.id/develop/sdk/envelopes/#attachment)
-    /// for more details.
     Attachment(Attachment),
     /// A MonitorCheckIn item.
     MonitorCheckIn(MonitorCheckIn),
@@ -223,11 +205,11 @@ impl ItemContainer {
         }
     }
 
-    /// The `content-type` expected by Relay for this item container.
+    /// The `content-type` expected by the server for this item container.
     pub fn content_type(&self) -> &'static str {
         match self {
-            Self::Logs(_) => "application/vnd.sentry.items.log+json",
-            Self::Metrics(_) => "application/vnd.sentry.items.trace-metric+json",
+            Self::Logs(_) => "application/vnd.mytracelight.items.log+json",
+            Self::Metrics(_) => "application/vnd.mytracelight.items.trace-metric+json",
         }
     }
 
@@ -432,9 +414,6 @@ impl<F, C> EnvelopeFilterCallbacks<F, C> {
 /// An Envelope is the data format that MyTraceLight uses for Ingestion. It can contain
 /// multiple Items, some of which are related, such as Events, and Event Attachments.
 /// Other Items, such as Sessions are independent.
-///
-/// See the [documentation on Envelopes](https://docs.mytracelight.my.id/develop/sdk/envelopes/)
-/// for more details.
 #[derive(Clone, Default, Debug, PartialEq)]
 pub struct Envelope {
     headers: EnvelopeHeaders,
@@ -1361,7 +1340,7 @@ some content
             serde_json::json!({
                 "type": "trace_metric",
                 "item_count": 1,
-                "content_type": "application/vnd.sentry.items.trace-metric+json"
+                "content_type": "application/vnd.mytracelight.items.trace-metric+json"
             }),
             serde_json::json!({
                 "items": [{

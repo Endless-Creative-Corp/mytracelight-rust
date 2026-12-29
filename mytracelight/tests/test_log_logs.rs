@@ -6,7 +6,8 @@
 #[cfg(feature = "logs")]
 #[test]
 fn test_log_logs() {
-    let logger = mytracelight_log::MyTraceLightLogger::new().filter(|_| mytracelight_log::LogFilter::Log);
+    let logger =
+        mytracelight_log::MyTraceLightLogger::new().filter(|_| mytracelight_log::LogFilter::Log);
 
     log::set_boxed_logger(Box::new(logger))
         .map(|()| log::set_max_level(log::LevelFilter::Trace))
@@ -48,7 +49,11 @@ fn test_log_logs() {
                     "test_log_logs".into()
                 );
                 assert_eq!(
-                    info_log.attributes.get("sentry.origin").unwrap().clone(),
+                    info_log
+                        .attributes
+                        .get("mytracelight.origin")
+                        .unwrap()
+                        .clone(),
                     "auto.log.log".into()
                 );
             }

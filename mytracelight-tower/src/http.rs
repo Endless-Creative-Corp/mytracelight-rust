@@ -4,9 +4,9 @@ use std::pin::Pin;
 use std::task::{Context, Poll};
 
 use http::{header, uri, Request, Response, StatusCode};
-use pin_project::pinned_drop;
 use mytracelight_core::utils::{is_sensitive_header, scrub_pii_from_url};
 use mytracelight_core::{protocol, Hub};
+use pin_project::pinned_drop;
 use tower_layer::Layer;
 use tower_service::Service;
 
@@ -222,11 +222,13 @@ where
                 value.to_str().ok().map(|value| (header.as_str(), value))
             });
             let tx_name = format!("{} {}", request.method(), path_from_request(&request));
-            Some(mytracelight_core::TransactionContext::continue_from_headers(
-                &tx_name,
-                "http.server",
-                headers,
-            ))
+            Some(
+                mytracelight_core::TransactionContext::continue_from_headers(
+                    &tx_name,
+                    "http.server",
+                    headers,
+                ),
+            )
         } else {
             None
         };
@@ -313,10 +315,10 @@ mod tests {
                     let request = Request::builder()
                         .uri("http://example.com/test")
                         .header(
-                            "sentry-trace",
+                            "mytracelight-trace",
                             "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-1",
                         )
-                        .header("baggage", format!("sentry-org_id={incoming_org_id}"))
+                        .header("baggage", format!("mytracelight-org_id={incoming_org_id}"))
                         .body(())
                         .unwrap();
 

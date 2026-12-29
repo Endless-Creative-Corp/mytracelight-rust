@@ -1,6 +1,5 @@
 //! This crate provides common types for working with the MyTraceLight protocol or the
-//! MyTraceLight server.  It's used by the MyTraceLight Relay infrastructure as well as the
-//! rust MyTraceLight client.
+//! MyTraceLight server.  It's used by the Rust MyTraceLight client.
 //!
 //! Most of the types in this crate are serializable in one form or another.
 //! The types in the `protocol` module are generally really only serializable
@@ -31,9 +30,6 @@
 //!     ..Default::default()
 //! };
 //! ```
-
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 
 #[macro_use]
 mod macros;

@@ -16,7 +16,7 @@ use super::ClientReportAggregatorInner;
 
 /// A handle for a transport to record lost MyTraceLight data.
 ///
-/// Lost items recorded here will be aggregated into a [client report] and eventually sent to
+/// Lost items recorded here will be aggregated into a client report and eventually sent to
 /// MyTraceLight. We attempt to send client reports with a future envelope, so recording lost events
 /// should not lead to increased requests to MyTraceLight.
 ///
@@ -25,8 +25,6 @@ use super::ClientReportAggregatorInner;
 ///
 /// As client reports require atomics for aggregation, this struct's methods are no-ops on
 /// platforms which lack support for 8-bit and/or 64-bit atomic operations.
-///
-/// [client report]: https://docs.mytracelight.my.id/develop/sdk/telemetry/client-reports/
 #[derive(Debug, Clone, Default)]
 pub struct Recorder {
     /// The inner aggregator.

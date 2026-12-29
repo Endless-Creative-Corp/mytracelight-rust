@@ -46,7 +46,7 @@ fn should_instrument_function_with_log() {
     assert_eq!(trace.data.get("value"), Some(&1.into()));
     assert_eq!(trace.data.len(), 6);
     assert_eq!(
-        trace.data.get("sentry.tracing.target"),
+        trace.data.get("mytracelight.tracing.target"),
         Some("smoke".into()).as_ref()
     );
     assert_eq!(

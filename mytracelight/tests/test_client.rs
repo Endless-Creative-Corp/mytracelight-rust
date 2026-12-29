@@ -6,7 +6,8 @@ use std::sync::Arc;
 
 #[test]
 fn test_into_client() {
-    let c: mytracelight::Client = mytracelight::Client::from_config("https://public@example.com/42%21");
+    let c: mytracelight::Client =
+        mytracelight::Client::from_config("https://public@example.com/42%21");
     {
         let dsn = c.dsn().unwrap();
         assert_eq!(dsn.public_key(), "public");
@@ -30,7 +31,10 @@ fn test_into_client() {
         assert_eq!(&c.options().release.as_ref().unwrap(), &"foo@1.0");
     }
 
-    assert!(mytracelight::Client::from_config(()).options().dsn.is_none());
+    assert!(mytracelight::Client::from_config(())
+        .options()
+        .dsn
+        .is_none());
 }
 
 #[test]

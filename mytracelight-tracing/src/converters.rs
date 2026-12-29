@@ -134,7 +134,7 @@ where
 fn is_mytracelight_span_attribute(name: &str) -> bool {
     matches!(
         name,
-        "sentry.tracing.target" | "code.module.name" | "code.file.path" | "code.line.number"
+        "mytracelight.tracing.target" | "code.module.name" | "code.file.path" | "code.line.number"
     )
 }
 
@@ -434,7 +434,7 @@ where
         attributes.insert("code.line.number".to_owned(), line.into());
     }
 
-    attributes.insert("sentry.origin".to_owned(), "auto.tracing".into());
+    attributes.insert("mytracelight.origin".to_owned(), "auto.tracing".into());
 
     Log {
         level: level_to_log_level(event.metadata().level()),

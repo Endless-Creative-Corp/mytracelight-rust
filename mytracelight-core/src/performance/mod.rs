@@ -141,10 +141,8 @@ impl TransactionContext {
     /// `trace_id` is assigned. Use [`TransactionContext::new_with_trace_id`] to
     /// specify a custom trace ID.
     ///
-    /// See <https://docs.mytracelight.my.id/platforms/native/enriching-events/transaction-name/>
-    /// for an explanation of a Transaction's `name`, and
-    /// <https://docs.mytracelight.my.id/develop/sdk/performance/span-operations/> for conventions
-    /// around an `operation`'s value.
+    /// The `name` identifies the transaction, for example the route of a request. The `op` is the
+    /// kind of operation, for example `http.server`.
     ///
     /// See also the [`TransactionContext::continue_from_headers`] function that
     /// can be used for distributed tracing.
@@ -155,10 +153,8 @@ impl TransactionContext {
 
     /// Creates a new Transaction Context with the given `name`, `op`, and `trace_id`.
     ///
-    /// See <https://docs.mytracelight.my.id/platforms/native/enriching-events/transaction-name/>
-    /// for an explanation of a Transaction's `name`, and
-    /// <https://docs.mytracelight.my.id/develop/sdk/performance/span-operations/> for conventions
-    /// around an `operation`'s value.
+    /// The `name` identifies the transaction, for example the route of a request. The `op` is the
+    /// kind of operation, for example `http.server`.
     #[must_use = "this must be used with `start_transaction`"]
     pub fn new_with_trace_id(name: &str, op: &str, trace_id: protocol::TraceId) -> Self {
         Self {
@@ -177,10 +173,8 @@ impl TransactionContext {
     /// Creates a new Transaction Context with the given `name`, `op`, `trace_id`, and
     /// possibly the given `span_id` and `parent_span_id`.
     ///
-    /// See <https://docs.mytracelight.my.id/platforms/native/enriching-events/transaction-name/>
-    /// for an explanation of a Transaction's `name`, and
-    /// <https://docs.mytracelight.my.id/develop/sdk/performance/span-operations/> for conventions
-    /// around an `operation`'s value.
+    /// The `name` identifies the transaction, for example the route of a request. The `op` is the
+    /// kind of operation, for example `http.server`.
     #[must_use = "this must be used with `start_transaction`"]
     pub fn new_with_details(
         name: &str,
@@ -199,7 +193,7 @@ impl TransactionContext {
 
     /// Creates a new Transaction Context based on the distributed tracing `headers`.
     ///
-    /// The `headers` in particular need to include the `sentry-trace` header,
+    /// The `headers` in particular need to include the `mytracelight-trace` header,
     /// which is used to associate the transaction with a distributed trace.
     #[must_use = "this must be used with `start_transaction`"]
     pub fn continue_from_headers<'a, I: IntoIterator<Item = (&'a str, &'a str)>>(
@@ -377,10 +371,8 @@ impl TransactionContext {
 
     /// Creates a transaction context builder initialized with the given `name` and `op`.
     ///
-    /// See <https://docs.mytracelight.my.id/platforms/native/enriching-events/transaction-name/>
-    /// for an explanation of a Transaction's `name`, and
-    /// <https://docs.mytracelight.my.id/develop/sdk/performance/span-operations/> for conventions
-    /// around an `operation`'s value.
+    /// The `name` identifies the transaction, for example the route of a request. The `op` is the
+    /// kind of operation, for example `http.server`.
     #[must_use]
     pub fn builder(name: &str, op: &str) -> TransactionContextBuilder {
         TransactionContextBuilder {
@@ -1381,7 +1373,7 @@ pub type TraceHeader = (&'static str, String);
 
 /// An Iterator over HTTP header names and values needed for distributed tracing.
 ///
-/// This currently only yields the `sentry-trace` header, but other headers
+/// This currently only yields the `mytracelight-trace` header, but other headers
 /// may be added in the future.
 pub struct TraceHeadersIter {
     mytracelight_trace: Option<String>,
@@ -1400,7 +1392,9 @@ impl Iterator for TraceHeadersIter {
     type Item = (&'static str, String);
 
     fn next(&mut self) -> Option<Self::Item> {
-        self.mytracelight_trace.take().map(|st| ("sentry-trace", st))
+        self.mytracelight_trace
+            .take()
+            .map(|st| ("mytracelight-trace", st))
     }
 }
 
@@ -1413,7 +1407,7 @@ mod tests {
     #[test]
     fn disabled_forwards_trace_id() {
         let headers = [(
-            "SenTrY-TRAce",
+            "MyTrAcELigHT-TRAce",
             "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-1",
         )];
         let ctx = TransactionContext::continue_from_headers("noop", "noop", headers);
@@ -1423,7 +1417,8 @@ mod tests {
 
         let header = span.iter_headers().next().unwrap().1;
         let parsed =
-            TracePropagationContext::try_from_headers([("sentry-trace", header.as_str())]).unwrap();
+            TracePropagationContext::try_from_headers([("mytracelight-trace", header.as_str())])
+                .unwrap();
 
         assert_eq!(
             &parsed.trace_id.to_string(),
@@ -1450,10 +1445,10 @@ mod tests {
             "noop",
             [
                 (
-                    "sentry-trace",
+                    "mytracelight-trace",
                     "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-1",
                 ),
-                ("baggage", "sentry-org_id=123"),
+                ("baggage", "mytracelight-org_id=123"),
             ],
         );
 
@@ -1468,7 +1463,7 @@ mod tests {
         let ctx = TransactionContext::continue_from_headers(
             "noop",
             "noop",
-            [("baggage", "sentry-org_id=123")],
+            [("baggage", "mytracelight-org_id=123")],
         );
 
         assert!(ctx.incoming_trace.is_none());

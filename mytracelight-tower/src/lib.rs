@@ -145,9 +145,6 @@
 //!
 //! [`tower::ServiceBuilder`]: https://docs.rs/tower/latest/tower/struct.ServiceBuilder.html
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
-
 use std::marker::PhantomData;
 use std::sync::Arc;
 use std::task::{Context, Poll};
@@ -321,7 +318,8 @@ impl<Request> NewMyTraceLightLayer<Request> {
 }
 
 /// Tower service that binds a new MyTraceLight hub for each request made.
-pub type NewMyTraceLightService<S, Request> = MyTraceLightService<S, NewFromTopProvider, Arc<Hub>, Request>;
+pub type NewMyTraceLightService<S, Request> =
+    MyTraceLightService<S, NewFromTopProvider, Arc<Hub>, Request>;
 
 impl<S, Request> NewMyTraceLightService<S, Request> {
     /// Wrap a Tower service with a Tower layer that binds a MyTraceLight hub for each request made.

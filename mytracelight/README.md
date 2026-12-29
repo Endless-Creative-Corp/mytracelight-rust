@@ -37,7 +37,7 @@ may also be found on [MyTraceLight itself].
 [`mytracelight::init`]: https://docs.rs/mytracelight/0.49.6/mytracelight/fn.init.html
 [`Hub`]: https://docs.rs/mytracelight/0.49.6/mytracelight/struct.Hub.html
 [examples]: https://github.com/Endless-Creative-Corp/mytracelight-rust/tree/main/mytracelight/examples
-[MyTraceLight itself]: https://docs.mytracelight.my.id/platforms/rust
+[MyTraceLight itself]: https://app.mytracelight.my.id/docs/platforms/rust
 
 ## Integrations
 
@@ -139,6 +139,8 @@ extra setup to function properly.
 
 ## Resources
 
-License: MIT
+- [MyTraceLight Rust SDK documentation](https://app.mytracelight.my.id/docs/platforms/rust)
 
-- Follow [@mytracelight](https://x.com/mytracelight) on X for updates.
+## License
+
+Licensed under the MIT License. See LICENSE for copyright notices.

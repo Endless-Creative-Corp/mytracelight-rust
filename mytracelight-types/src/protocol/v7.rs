@@ -31,9 +31,7 @@ pub use super::monitor::*;
 pub use super::session::*;
 pub use super::unit::Unit;
 
-/// Types related to [Client Reports].
-///
-/// [Client Reports]: https://docs.mytracelight.my.id/develop/sdk/telemetry/client-reports/
+/// Types related to Client Reports.
 pub mod client_report {
     pub use super::super::client_report::{Category, Item, ItemLoss, LossSource, Reason, Report};
 }
@@ -1513,8 +1511,7 @@ pub struct TraceContext {
     /// Describes the status of the span (e.g. `ok`, `cancelled`, etc.)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<SpanStatus>,
-    /// Describes what created the transaction. See the [develop
-    /// docs](https://docs.mytracelight.my.id/develop/sdk/telemetry/traces/trace-origin/) for more information.
+    /// Describes what created the transaction.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub origin: Option<String>,
     /// Optional data attributes to be associated with the transaction.
@@ -2159,7 +2156,7 @@ impl fmt::Display for Transaction<'_> {
     }
 }
 
-/// A single [structured log](https://docs.mytracelight.my.id/product/explore/logs/).
+/// A single structured log.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Log {
     /// The severity of the log (required).
@@ -2377,7 +2374,7 @@ impl<'de> Deserialize<'de> for LogAttribute {
     }
 }
 
-/// The type of a [metric](https://docs.mytracelight.my.id/develop/sdk/telemetry/metrics/).
+/// The type of a metric.
 #[derive(Serialize, Deserialize, Copy, Clone, Debug, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum MetricType {
@@ -2389,7 +2386,7 @@ pub enum MetricType {
     Distribution,
 }
 
-/// A single [metric](https://docs.mytracelight.my.id/develop/sdk/telemetry/metrics/).
+/// A single metric.
 ///
 /// Construct this type directly with a struct literal.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -2490,10 +2487,9 @@ impl std::fmt::Display for SampleRand {
     }
 }
 
-/// The [Dynamic Sampling
-/// Context](https://docs.mytracelight.my.id/develop/sdk/telemetry/traces/dynamic-sampling-context/).
+/// The Dynamic Sampling Context.
 ///
-/// MyTraceLight supports sampling at the server level through [Dynamic Sampling](https://docs.mytracelight.my.id/organization/dynamic-sampling/).
+/// MyTraceLight supports sampling at the server level through Dynamic Sampling.
 /// This feature allows users to specify target sample rates for each project via the frontend instead of requiring an application redeployment.
 /// The backend needs additional information from the SDK to support these features, contained in
 /// the Dynamic Sampling Context.

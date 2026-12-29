@@ -13,27 +13,24 @@ type Header<'h> = (&'h str, &'h str);
 
 /// The baggage key for the MyTraceLight org ID.
 #[cfg(feature = "client")]
-const MYTRACELIGHT_ORG_ID: &str = "sentry-org_id";
+const MYTRACELIGHT_ORG_ID: &str = "mytracelight-org_id";
 
 /// The MyTraceLight Trace header
-const MYTRACELIGHT_TRACE: &str = "sentry-trace";
+const MYTRACELIGHT_TRACE: &str = "mytracelight-trace";
 
 /// The Baggage header
 const BAGGAGE: &str = "baggage";
 
-/// The [trace propagation] context.
+/// The trace propagation context.
 ///
 /// Contains the information necessary for propagating MyTraceLight traces and continuing traces from
 /// incoming requests.
 ///
-/// The data stored in this struct can be parsed from and transmitted as `sentry-trace` and MyTraceLight
+/// The data stored in this struct can be parsed from and transmitted as `mytracelight-trace` and MyTraceLight
 /// baggage headers.
 ///
 /// Note that the Rust SDK only partially supports trace propagation, certain features such as
-/// [dynamic sampling] may be missing or incomplete.
-///
-/// [trace propagation]: https://docs.mytracelight.my.id/develop/sdk/foundations/trace-propagation/
-/// [dynamic sampling]: https://docs.mytracelight.my.id/develop/sdk/foundations/trace-propagation/dynamic-sampling-context/
+/// dynamic sampling may be missing or incomplete.
 #[derive(Debug, PartialEq, Clone, Default)]
 pub struct TracePropagationContext {
     pub(crate) trace_id: TraceId,
@@ -47,13 +44,13 @@ pub struct TracePropagationContext {
 #[non_exhaustive]
 /// Error type returned by [`TracePropagationContext::try_from_headers`].
 pub enum HeaderParseError {
-    /// The `sentry-trace` header was missing.
+    /// The `mytracelight-trace` header was missing.
     Missing,
-    /// There was a `sentry-trace` header, but it was invalid.
+    /// There was a `mytracelight-trace` header, but it was invalid.
     Invalid,
 }
 
-/// A container for `sentry-trace` data.
+/// A container for `mytracelight-trace` data.
 #[deprecated = "Please use `TracePropagationContext` instead"]
 #[derive(Debug, PartialEq, Clone, Copy, Default)]
 pub struct MyTraceLightTrace {
@@ -80,7 +77,7 @@ impl TracePropagationContext {
         Self { sampled, ..self }
     }
 
-    /// Computes the `sentry-trace` header for this [`TracePropagationContext`].
+    /// Computes the `mytracelight-trace` header for this [`TracePropagationContext`].
     pub fn mytracelight_trace_header(&self) -> String {
         let Self {
             trace_id,
@@ -99,7 +96,7 @@ impl TracePropagationContext {
 
     /// Attempt to parse a list of MyTraceLight headers into [`TracePropagationContext`].
     ///
-    /// The parsing will fail if there is no valid `sentry-trace` header.
+    /// The parsing will fail if there is no valid `mytracelight-trace` header.
     pub fn try_from_headers<'a, I>(headers: I) -> Result<Self, HeaderParseError>
     where
         I: IntoIterator<Item = Header<'a>>,
@@ -163,7 +160,7 @@ impl TracePropagationContext {
 }
 
 /// Extracts distributed tracing metadata from headers (or, generally, key-value pairs),
-/// considering the values for `sentry-trace`.
+/// considering the values for `mytracelight-trace`.
 #[deprecated = "use TracePropagationContext::try_from_headers instead"]
 #[expect(deprecated, reason = "backwards-compatible function")]
 pub fn parse_mytracelight_trace_header<'a, I>(headers: I) -> Option<MyTraceLightTrace>
@@ -282,7 +279,7 @@ mod tests {
         let parent_trace_id = "9cf635fa5b870b3a".parse().unwrap();
 
         let trace = TracePropagationContext::try_from_headers([(
-            "sentry-trace",
+            "mytracelight-trace",
             "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-0",
         )])
         .expect("should parse successfully");
@@ -299,7 +296,7 @@ mod tests {
 
         let trace = TracePropagationContext::new(Default::default(), Default::default());
         let parsed = TracePropagationContext::try_from_headers([(
-            "sentry-trace",
+            "mytracelight-trace",
             trace.mytracelight_trace_header().as_str(),
         )])
         .expect("should parse successfully");
@@ -311,10 +308,10 @@ mod tests {
     fn parses_baggage_org_id() {
         let trace = TracePropagationContext::try_from_headers([
             (
-                "sentry-trace",
+                "mytracelight-trace",
                 "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-0",
             ),
-            ("baggage", "sentry-org_id=123"),
+            ("baggage", "mytracelight-org_id=123"),
         ])
         .expect("should parse successfully");
 
@@ -326,12 +323,12 @@ mod tests {
     fn parses_baggage_org_id_with_unrelated_fields() {
         let trace = TracePropagationContext::try_from_headers([
             (
-                "sentry-trace",
+                "mytracelight-trace",
                 "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-0",
             ),
             (
                 "baggage",
-                "other=value, sentry-org_id=123, another=value;property",
+                "other=value, mytracelight-org_id=123, another=value;property",
             ),
         ])
         .expect("should parse successfully");
@@ -344,10 +341,10 @@ mod tests {
     fn accepts_mixed_case_baggage_header_name() {
         let trace = TracePropagationContext::try_from_headers([
             (
-                "sentry-trace",
+                "mytracelight-trace",
                 "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-0",
             ),
-            ("BagGaGe", "sentry-org_id=123"),
+            ("BagGaGe", "mytracelight-org_id=123"),
         ])
         .expect("should parse successfully");
 
@@ -359,10 +356,10 @@ mod tests {
     fn treats_malformed_baggage_org_id_as_absent() {
         let trace = TracePropagationContext::try_from_headers([
             (
-                "sentry-trace",
+                "mytracelight-trace",
                 "09e04486820349518ac7b5d2adbf6ba5-9cf635fa5b870b3a-0",
             ),
-            ("baggage", "sentry-org_id=not-an-org-id"),
+            ("baggage", "mytracelight-org_id=not-an-org-id"),
         ])
         .expect("should parse successfully");
 

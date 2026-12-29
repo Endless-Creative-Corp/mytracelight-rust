@@ -252,7 +252,7 @@ fn client_report_losses(client_report: &ClientReport) -> ItemLossIter<'_> {
 }
 
 /// Returns losses for the container's item kind.
-/// Each container variant maps to the category and quantity used by Relay.
+/// Each container variant maps to the category and quantity used by the server.
 fn item_container_losses(item_container: &ItemContainer) -> ItemLossIter<'static> {
     match item_container {
         ItemContainer::Logs(logs) => log_losses(logs),
@@ -260,7 +260,7 @@ fn item_container_losses(item_container: &ItemContainer) -> ItemLossIter<'static
     }
 }
 
-/// Returns log losses measured by item count and Relay-compatible content size.
+/// Returns log losses measured by item count and server-compatible content size.
 fn log_losses(logs: &[Log]) -> ItemLossIter<'static> {
     let item_quantity = logs.len().try_into().unwrap_or(u64::MAX);
     let byte_quantity = logs.iter().fold(0u64, |sum, log| {
@@ -273,7 +273,7 @@ fn log_losses(logs: &[Log]) -> ItemLossIter<'static> {
     ])
 }
 
-/// Returns trace metric losses measured by item count and Relay-compatible content size.
+/// Returns trace metric losses measured by item count and server-compatible content size.
 fn metric_losses(metrics: &[Metric]) -> ItemLossIter<'static> {
     let item_quantity = metrics.len().try_into().unwrap_or(u64::MAX);
     let byte_quantity = metrics.iter().fold(0u64, |sum, metric| {

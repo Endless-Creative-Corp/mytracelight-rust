@@ -164,7 +164,7 @@ impl UreqHttpTransport {
                 .expect("envelope should serialize successfully");
             let request = agent
                 .post(&url)
-                .header("X-Sentry-Auth", &auth)
+                .header("X-MyTraceLight-Auth", &auth)
                 .config()
                 .http_status_as_error(false)
                 .build()
@@ -176,7 +176,9 @@ impl UreqHttpTransport {
                         response.headers().get(key)?.to_str().ok()
                     }
 
-                    if let Some(mytracelight_header) = header_str(&response, "x-sentry-rate-limits") {
+                    if let Some(mytracelight_header) =
+                        header_str(&response, "x-mytracelight-rate-limits")
+                    {
                         rl.update_from_mytracelight_header(mytracelight_header);
                     } else if let Some(retry_after) = header_str(&response, "retry-after") {
                         rl.update_from_retry_after(retry_after);

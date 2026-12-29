@@ -1,4 +1,4 @@
-//! Macros for MyTraceLight [structured logging](https://docs.mytracelight.my.id/product/explore/logs/).
+//! Macros for MyTraceLight structured logging.
 
 // Helper macro to capture a log at the given level. Should not be used directly.
 #[doc(hidden)]
@@ -22,13 +22,13 @@ macro_rules! logger_log {
         let mut attributes = $crate::protocol::Map::new();
 
         attributes.insert(
-            "sentry.message.template".to_owned(),
+            "mytracelight.message.template".to_owned(),
             $crate::protocol::LogAttribute($crate::protocol::Value::from($fmt))
         );
         let mut i = 0usize;
         $(
             attributes.insert(
-                format!("sentry.message.parameter.{}", i),
+                format!("mytracelight.message.parameter.{}", i),
                 $crate::protocol::LogAttribute($crate::protocol::Value::from($arg))
             );
             i = i.checked_add(1).expect("number of parametrs should not overflow usize");
@@ -69,13 +69,13 @@ macro_rules! logger_log {
     // Attributes base case: no more attributes, message with format string and args
     (@internal $attrs:ident, $level:expr, $fmt:literal, $($arg:expr),+) => {{
         $attrs.insert(
-            "sentry.message.template".to_owned(),
+            "mytracelight.message.template".to_owned(),
             $crate::protocol::LogAttribute($crate::protocol::Value::from($fmt))
         );
         let mut i = 0;
         $(
             $attrs.insert(
-                format!("sentry.message.parameter.{}", i),
+                format!("mytracelight.message.parameter.{}", i),
                 $crate::protocol::LogAttribute($crate::protocol::Value::from($arg))
             );
             i += 1;

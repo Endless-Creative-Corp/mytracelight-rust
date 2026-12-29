@@ -56,6 +56,8 @@ mytracelight::with_integration(|minidump: &mytracelight_minidump::MinidumpIntegr
 
 ## Resources
 
-License: MIT
+- [MyTraceLight Rust SDK documentation](https://app.mytracelight.my.id/docs/platforms/rust)
 
-- Follow [@mytracelight](https://x.com/mytracelight) on X for updates.
+## License
+
+Licensed under the MIT License. See LICENSE for copyright notices.

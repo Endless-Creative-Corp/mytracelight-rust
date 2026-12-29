@@ -1,11 +1,9 @@
-//! Regression tests for [issue #1237].
+//! Regression tests for dropping `HubSwitchGuard` during thread-local storage teardown.
 //!
 //! The tests cover both possible destruction orders for the thread-local
 //! storage containing `HubSwitchGuard` values and `THREAD_HUB`. TLS destruction
 //! order is not guaranteed, so testing both orders increases the likelihood
 //! that a reintroduced bug is detected on a given platform.
-//!
-//! [issue #1237]: https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/1237
 
 use std::cell::RefCell;
 use std::sync::Arc;

@@ -366,7 +366,10 @@ impl Scope {
             log.trace_id = Some(self.propagation_context.trace_id);
         }
 
-        if !log.attributes.contains_key("sentry.trace.parent_span_id") {
+        if !log
+            .attributes
+            .contains_key("mytracelight.trace.parent_span_id")
+        {
             if let Some(span) = self.get_span() {
                 let span_id = match span {
                     crate::TransactionOrSpan::Transaction(transaction) => {

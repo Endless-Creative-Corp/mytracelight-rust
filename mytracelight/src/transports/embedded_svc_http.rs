@@ -52,7 +52,7 @@ impl EmbeddedSVCHttpTransport {
             dsn, user_agent, ..
         } = self.options.as_ref().ok_or_else(|| "No DSN specified")?;
         let auth = dsn.to_auth(Some(user_agent)).to_string();
-        let headers = [("X-Sentry-Auth", auth.as_str())];
+        let headers = [("X-MyTraceLight-Auth", auth.as_str())];
         let url = dsn.envelope_api_url();
 
         let mut body = Vec::new();

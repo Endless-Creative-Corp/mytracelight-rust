@@ -14,11 +14,11 @@ use crate::metrics::IntoProtocolMetric;
 #[cfg(feature = "release-health")]
 use crate::protocol::SessionUpdate;
 use crate::transport::TransportOptions;
-use rand::random;
 use mytracelight_types::protocol::v7::client_report::{
     Category as ClientReportCategory, LossSource, Reason as ClientReportReason,
 };
 use mytracelight_types::random_uuid;
+use rand::random;
 
 #[cfg(any(feature = "logs", feature = "metrics"))]
 use self::batcher::Batcher;
@@ -66,8 +66,6 @@ impl<T: Into<ClientOptions>> From<T> for Client {
 /// mytracelight server via the configured [`Transport`]. It can be created from a
 /// [`ClientOptions`].
 ///
-/// See the [Unified API] document for more details.
-///
 /// # Examples
 ///
 /// ```
@@ -76,7 +74,6 @@ impl<T: Into<ClientOptions>> From<T> for Client {
 ///
 /// [`ClientOptions`]: struct.ClientOptions.html
 /// [`Transport`]: trait.Transport.html
-/// [Unified API]: https://docs.mytracelight.my.id/develop/sdk/unified-api/
 pub struct Client {
     options: ClientOptions,
     envelope_sender: EnvelopeSender,
@@ -169,7 +166,6 @@ impl Client {
     /// disabled.
     pub fn with_options(mut options: ClientOptions) -> Client {
         // Create the main hub eagerly to avoid problems with the background thread
-        // See https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/237
         Hub::with_current(|_| {});
 
         let envelope_sender = build_envelope_sender(&options);
@@ -231,20 +227,23 @@ impl Client {
         let mut attributes = BTreeMap::new();
 
         if let Some(environment) = self.options.environment.as_ref() {
-            attributes.insert("sentry.environment".to_owned(), environment.clone().into());
+            attributes.insert(
+                "mytracelight.environment".to_owned(),
+                environment.clone().into(),
+            );
         }
 
         if let Some(release) = self.options.release.as_ref() {
-            attributes.insert("sentry.release".to_owned(), release.clone().into());
+            attributes.insert("mytracelight.release".to_owned(), release.clone().into());
         }
 
         attributes.insert(
-            "sentry.sdk.name".to_owned(),
+            "mytracelight.sdk.name".to_owned(),
             self.sdk_info.name.to_owned().into(),
         );
 
         attributes.insert(
-            "sentry.sdk.version".to_owned(),
+            "mytracelight.sdk.version".to_owned(),
             self.sdk_info.version.to_owned().into(),
         );
 
@@ -282,15 +281,15 @@ impl Client {
     #[cfg(feature = "metrics")]
     fn with_cached_default_metric_attributes(mut self) -> Self {
         let always_present_attributes = [
-            ("sentry.sdk.name", &self.sdk_info.name),
-            ("sentry.sdk.version", &self.sdk_info.version),
+            ("mytracelight.sdk.name", &self.sdk_info.name),
+            ("mytracelight.sdk.version", &self.sdk_info.version),
         ]
         .into_iter()
         .map(|(name, value)| (name.into(), value.as_str().into()));
 
         let maybe_present_attributes = [
-            ("sentry.environment", &self.options.environment),
-            ("sentry.release", &self.options.release),
+            ("mytracelight.environment", &self.options.environment),
+            ("mytracelight.release", &self.options.release),
             ("server.address", &self.options.server_name),
         ]
         .into_iter()

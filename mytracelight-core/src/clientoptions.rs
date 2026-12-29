@@ -29,12 +29,6 @@ pub type BeforeCallback<T> = Arc<dyn Fn(T) -> Option<T> + Send + Sync>;
 /// not be tracked, and sessions will be pre-aggregated before being sent upstream.
 /// This applies both to automatic and manually triggered sessions.
 ///
-/// **NOTE**: Support for *request-mode* sessions was added in MyTraceLight `21.2`.
-///
-/// See the
-/// [Documentation on Session Modes](https://docs.mytracelight.my.id/develop/sdk/sessions/#sdk-considerations)
-/// for more information.
-///
 /// **NOTE**: The `release-health` feature (enabled by default) needs to be enabled for this
 /// option to have any effect.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -48,11 +42,7 @@ pub enum SessionMode {
 /// The maximum size of an HTTP request body that the SDK captures.
 ///
 /// Only request bodies that parse as JSON or form data are currently captured.
-/// See the MyTraceLight documentation on [attaching request bodies] and [handling sensitive data] for
-/// more information.
-///
-/// [attaching request bodies]: https://docs.mytracelight.my.id/develop/sdk/expected-features/#attaching-request-body-in-server-sdks
-/// [handling sensitive data]: https://docs.mytracelight.my.id/develop/sdk/expected-features/data-handling/#sensitive-data
+/// Request bodies can contain sensitive data.
 #[derive(Clone, Copy, PartialEq)]
 pub enum MaxRequestBodySize {
     /// Don't capture request body
@@ -130,7 +120,7 @@ impl Default for EventSamplingStrategy {
 /// Configuration settings for the client.
 ///
 /// These options are explained in more detail in the general
-/// [mytracelight documentation](https://docs.mytracelight.my.id/error-reporting/configuration/?platform=rust).
+/// [MyTraceLight documentation](https://app.mytracelight.my.id/docs/platforms/rust).
 ///
 /// # Examples
 ///
@@ -437,7 +427,7 @@ impl ClientOptions {
     /// By default, we infer the organization ID from the DSN when available. Setting this option
     /// overrides the DSN-derived organization ID.
     ///
-    /// This option should be used in local Relay and self-hosted setups, as the organization ID
+    /// This option should be used in local proxy and self-hosted setups, as the organization ID
     /// cannot be inferred from the DSN in these cases.
     #[inline]
     pub fn org_id(self, org_id: OrganizationId) -> Self {

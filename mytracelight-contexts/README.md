@@ -12,8 +12,6 @@ This integration is enabled by default in `mytracelight` and adds `device`, `os`
 and `rust` contexts to Events, and also sets a `server_name` if it is not
 already defined.
 
-See the [Contexts Interface] documentation for more info.
-
 ## Examples
 
 ```rust
@@ -21,10 +19,10 @@ let integration = mytracelight_contexts::ContextIntegration::new().add_os(false)
 let _mytracelight = mytracelight::init(mytracelight::ClientOptions::new().add_integration(integration));
 ```
 
-[Contexts Interface]: https://docs.mytracelight.my.id/develop/sdk/event-payloads/contexts/
-
 ## Resources
 
-License: MIT
+- [MyTraceLight Rust SDK documentation](https://app.mytracelight.my.id/docs/platforms/rust)
 
-- Follow [@mytracelight](https://x.com/mytracelight) on X for updates.
+## License
+
+Licensed under the MIT License. See LICENSE for copyright notices.

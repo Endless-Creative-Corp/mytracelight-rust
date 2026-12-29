@@ -47,8 +47,6 @@
 //!
 //! `mytracelight-minidump` builds on Linux, macOS and Windows only.
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 #![deny(unsafe_code)]
 
 use std::ffi::OsString;
@@ -59,7 +57,9 @@ use std::time::Duration;
 
 use minidumper_child::{ClientHandle, MinidumperChild};
 use mytracelight_core::protocol::{Attachment, AttachmentType, Breadcrumb, Event, User, Value};
-use mytracelight_core::{mytracelight_debug, Client, ClientOptions, Hub, Integration, Level, Scope};
+use mytracelight_core::{
+    mytracelight_debug, Client, ClientOptions, Hub, Integration, Level, Scope,
+};
 
 /// The default environment variable that marks the crash reporter process.
 const DEFAULT_SERVER_ENV_VAR: &str = "_MYTRACELIGHT_CRASH_REPORTER_SERVER";

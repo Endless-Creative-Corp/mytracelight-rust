@@ -10,4 +10,4 @@
 #### Reminders
 - Add GH Issue ID _&_ Linear ID (if applicable)
 - Add an entry to CHANGELOG.md, following the format of existing entries
-- The PR title should use [Conventional Commits](https://docs.mytracelight.my.id/develop/engineering-practices/commit-messages/#type) style (`feat:`, `fix:`, `ref:`, `meta:`, etc.)
+- The PR title should use [Conventional Commits](https://www.conventionalcommits.org/) style (`feat:`, `fix:`, `ref:`, `meta:`, etc.)

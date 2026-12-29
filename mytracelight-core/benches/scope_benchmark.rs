@@ -53,7 +53,10 @@ fn scope_with_breadcrumbs(capture: bool) {
             add_breadcrumbs(50..120);
 
             if capture {
-                mytracelight::capture_message("capturing within a nested scope", mytracelight::Level::Info);
+                mytracelight::capture_message(
+                    "capturing within a nested scope",
+                    mytracelight::Level::Info,
+                );
             }
         },
     );
@@ -95,7 +98,10 @@ fn scope_with_tags(capture: bool) {
         },
         || {
             if capture {
-                mytracelight::capture_message("capturing within a nested scope", mytracelight::Level::Info);
+                mytracelight::capture_message(
+                    "capturing within a nested scope",
+                    mytracelight::Level::Info,
+                );
             }
         },
     );

@@ -54,7 +54,9 @@ pub fn apply_defaults(mut opts: ClientOptions) -> ClientOptions {
         let mut integrations: Vec<Arc<dyn Integration>> = vec![];
         #[cfg(feature = "backtrace")]
         {
-            integrations.push(Arc::new(mytracelight_backtrace::AttachStacktraceIntegration));
+            integrations.push(Arc::new(
+                mytracelight_backtrace::AttachStacktraceIntegration,
+            ));
         }
         #[cfg(feature = "debug-images")]
         {
@@ -64,7 +66,9 @@ pub fn apply_defaults(mut opts: ClientOptions) -> ClientOptions {
         }
         #[cfg(feature = "contexts")]
         {
-            integrations.push(Arc::new(mytracelight_contexts::ContextIntegration::default()));
+            integrations.push(Arc::new(
+                mytracelight_contexts::ContextIntegration::default(),
+            ));
         }
         #[cfg(feature = "panic")]
         {
@@ -72,7 +76,9 @@ pub fn apply_defaults(mut opts: ClientOptions) -> ClientOptions {
         }
         #[cfg(feature = "backtrace")]
         {
-            integrations.push(Arc::new(mytracelight_backtrace::ProcessStacktraceIntegration));
+            integrations.push(Arc::new(
+                mytracelight_backtrace::ProcessStacktraceIntegration,
+            ));
         }
         integrations.extend(opts.integrations);
         opts.integrations = integrations;
@@ -86,15 +92,14 @@ pub fn apply_defaults(mut opts: ClientOptions) -> ClientOptions {
         opts.release = env::var("MYTRACELIGHT_RELEASE").ok().map(Cow::Owned);
     }
     if opts.environment.is_none() {
-        opts.environment =
-            env::var("MYTRACELIGHT_ENVIRONMENT")
-                .ok()
-                .map(Cow::Owned)
-                .or(Some(Cow::Borrowed(if cfg!(debug_assertions) {
-                    "development"
-                } else {
-                    "production"
-                })));
+        opts.environment = env::var("MYTRACELIGHT_ENVIRONMENT")
+            .ok()
+            .map(Cow::Owned)
+            .or(Some(Cow::Borrowed(if cfg!(debug_assertions) {
+                "development"
+            } else {
+                "production"
+            })));
     }
     if opts.http_proxy.is_none() {
         opts.http_proxy = std::env::var("HTTP_PROXY")

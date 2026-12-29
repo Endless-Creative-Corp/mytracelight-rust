@@ -12,16 +12,12 @@ use crate::utils::{device_context, os_context, rust_context, server_name};
 /// and `rust` contexts to Events, and also sets a `server_name` if it is not
 /// already defined.
 ///
-/// See the [Contexts Interface] documentation for more info.
-///
 /// # Examples
 ///
 /// ```rust
 /// let integration = mytracelight_contexts::ContextIntegration::new().add_os(false);
 /// let _mytracelight = mytracelight::init(mytracelight::ClientOptions::new().add_integration(integration));
 /// ```
-///
-/// [Contexts Interface]: https://docs.mytracelight.my.id/develop/sdk/event-payloads/contexts/
 #[derive(Debug)]
 pub struct ContextIntegration {
     add_os: bool,

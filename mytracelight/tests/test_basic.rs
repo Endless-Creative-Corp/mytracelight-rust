@@ -169,7 +169,8 @@ fn test_attached_stacktrace() {
         .map(|()| log::set_max_level(log::LevelFilter::Info))
         .unwrap();
 
-    let options = mytracelight::apply_defaults(mytracelight::ClientOptions::new().attach_stacktrace(true));
+    let options =
+        mytracelight::apply_defaults(mytracelight::ClientOptions::new().attach_stacktrace(true));
     let events = mytracelight::test::with_captured_events_options(
         || {
             let error = "thisisnotanumber".parse::<u32>().unwrap_err();
@@ -299,8 +300,8 @@ fn test_basic_capture_log() {
                 assert_eq!("this is a test", log.body);
                 assert!(log.trace_id.is_some());
                 assert!(log.severity_number.is_none());
-                assert!(log.attributes.contains_key("sentry.sdk.name"));
-                assert!(log.attributes.contains_key("sentry.sdk.version"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.name"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.version"));
                 assert!(log.attributes.contains_key("test"));
             }
             _ => panic!("expected logs"),
@@ -332,8 +333,8 @@ fn test_basic_capture_log_macro_message() {
                 assert_eq!("Hello, world!", log.body);
                 assert!(log.trace_id.is_some());
                 assert!(log.severity_number.is_none());
-                assert!(log.attributes.contains_key("sentry.sdk.name"));
-                assert!(log.attributes.contains_key("sentry.sdk.version"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.name"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.version"));
             }
             _ => panic!("expected logs"),
         },
@@ -405,28 +406,28 @@ fn test_basic_capture_log_macro_message_formatted() {
                         "Critical system errors detected for user {}, total failures: {}"
                     ),
                     log.attributes
-                        .get("sentry.message.template")
+                        .get("mytracelight.message.template")
                         .unwrap()
                         .clone()
                 );
                 assert_eq!(
                     LogAttribute::from("test_user"),
                     log.attributes
-                        .get("sentry.message.parameter.0")
+                        .get("mytracelight.message.parameter.0")
                         .unwrap()
                         .clone()
                 );
                 assert_eq!(
                     LogAttribute::from(3),
                     log.attributes
-                        .get("sentry.message.parameter.1")
+                        .get("mytracelight.message.parameter.1")
                         .unwrap()
                         .clone()
                 );
                 assert!(log.trace_id.is_some());
                 assert!(log.severity_number.is_none());
-                assert!(log.attributes.contains_key("sentry.sdk.name"));
-                assert!(log.attributes.contains_key("sentry.sdk.version"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.name"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.version"));
             }
             _ => panic!("expected logs"),
         },
@@ -462,11 +463,11 @@ fn test_basic_capture_log_macro_message_with_attributes() {
                 let log = logs.iter().next().expect("expected log");
                 assert_eq!(mytracelight_core::protocol::LogLevel::Error, log.level);
                 assert_eq!("Failed to process request", log.body);
-                assert_eq!(None, log.attributes.get("sentry.message.template"));
+                assert_eq!(None, log.attributes.get("mytracelight.message.template"));
                 assert!(log.trace_id.is_some());
                 assert!(log.severity_number.is_none());
-                assert!(log.attributes.contains_key("sentry.sdk.name"));
-                assert!(log.attributes.contains_key("sentry.sdk.version"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.name"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.version"));
                 assert_eq!(
                     LogAttribute::from("12345"),
                     log.attributes.get("user.id").unwrap().clone()
@@ -530,12 +531,12 @@ fn test_basic_capture_log_macro_message_formatted_with_attributes() {
                 assert_eq!(
                     LogAttribute::from("Database query {} completed in {} ms with {} results",),
                     log.attributes
-                        .get("sentry.message.template")
+                        .get("mytracelight.message.template")
                         .unwrap()
                         .clone()
                 );
-                assert!(log.attributes.contains_key("sentry.sdk.name"));
-                assert!(log.attributes.contains_key("sentry.sdk.version"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.name"));
+                assert!(log.attributes.contains_key("mytracelight.sdk.version"));
                 assert_eq!(
                     LogAttribute::from("test"),
                     log.attributes.get("hello").unwrap().clone()
@@ -559,28 +560,28 @@ fn test_basic_capture_log_macro_message_formatted_with_attributes() {
                 assert_eq!(
                     LogAttribute::from("Database query {} completed in {} ms with {} results"),
                     log.attributes
-                        .get("sentry.message.template")
+                        .get("mytracelight.message.template")
                         .unwrap()
                         .clone()
                 );
                 assert_eq!(
                     LogAttribute::from("users_by_region"),
                     log.attributes
-                        .get("sentry.message.parameter.0")
+                        .get("mytracelight.message.parameter.0")
                         .unwrap()
                         .clone()
                 );
                 assert_eq!(
                     LogAttribute::from(42),
                     log.attributes
-                        .get("sentry.message.parameter.1")
+                        .get("mytracelight.message.parameter.1")
                         .unwrap()
                         .clone()
                 );
                 assert_eq!(
                     LogAttribute::from(15),
                     log.attributes
-                        .get("sentry.message.parameter.2")
+                        .get("mytracelight.message.parameter.2")
                         .unwrap()
                         .clone()
                 );

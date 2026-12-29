@@ -36,8 +36,6 @@
 //!
 //! [`anyhow::Error`]: https://docs.rs/anyhow/*/anyhow/struct.Error.html
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 #![deny(unsafe_code)]
 
 use mytracelight_core::protocol::Event;
@@ -74,7 +72,8 @@ pub fn event_from_error(err: &anyhow::Error) -> Event<'static> {
                 backtrace.status(),
                 std::backtrace::BacktraceStatus::Captured
             ) {
-                exc.stacktrace = mytracelight_backtrace::parse_stacktrace(&format!("{backtrace:#}"));
+                exc.stacktrace =
+                    mytracelight_backtrace::parse_stacktrace(&format!("{backtrace:#}"));
             }
         }
         event

@@ -30,13 +30,13 @@ pub enum ParseAuthError {
 pub struct Auth {
     #[serde(skip)]
     timestamp: Option<SystemTime>,
-    #[serde(rename = "sentry_client")]
+    #[serde(rename = "mytracelight_client")]
     client: Option<String>,
-    #[serde(rename = "sentry_version")]
+    #[serde(rename = "mytracelight_version")]
     version: u16,
-    #[serde(rename = "sentry_key")]
+    #[serde(rename = "mytracelight_key")]
     key: String,
-    #[serde(rename = "sentry_secret")]
+    #[serde(rename = "mytracelight_secret")]
     secret: Option<String>,
 }
 
@@ -59,25 +59,25 @@ impl Auth {
         for (key, value) in pairs {
             let value = value.into();
             match key.as_ref() {
-                "sentry_timestamp" => {
+                "mytracelight_timestamp" => {
                     let timestamp = value.parse().ok().and_then(timestamp_to_datetime);
 
                     rv.timestamp = timestamp;
                 }
-                "sentry_client" => {
+                "mytracelight_client" => {
                     rv.client = Some(value.into());
                 }
-                "sentry_version" => {
+                "mytracelight_version" => {
                     rv.version = value
                         .split('.')
                         .next()
                         .and_then(|v| v.parse().ok())
                         .ok_or(ParseAuthError::InvalidVersion)?;
                 }
-                "sentry_key" => {
+                "mytracelight_key" => {
                     rv.key = value.into();
                 }
-                "sentry_secret" => {
+                "mytracelight_secret" => {
                     rv.secret = Some(value.into());
                 }
                 _ => {}
@@ -131,17 +131,17 @@ impl fmt::Display for Auth {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         write!(
             f,
-            "Sentry sentry_key={}, sentry_version={}",
+            "MyTraceLight mytracelight_key={}, mytracelight_version={}",
             self.key, self.version
         )?;
         if let Some(ts) = self.timestamp {
-            write!(f, ", sentry_timestamp={}", datetime_to_timestamp(&ts))?;
+            write!(f, ", mytracelight_timestamp={}", datetime_to_timestamp(&ts))?;
         }
         if let Some(ref client) = self.client {
-            write!(f, ", sentry_client={client}")?;
+            write!(f, ", mytracelight_client={client}")?;
         }
         if let Some(ref secret) = self.secret {
-            write!(f, ", sentry_secret={secret}")?;
+            write!(f, ", mytracelight_secret={secret}")?;
         }
         Ok(())
     }
@@ -156,7 +156,7 @@ impl FromStr for Auth {
         let prefix = base_iter.next().unwrap_or("");
         let items = base_iter.next().unwrap_or("");
 
-        if !prefix.eq_ignore_ascii_case("sentry") {
+        if !prefix.eq_ignore_ascii_case("mytracelight") {
             return Err(ParseAuthError::NonMyTraceLightAuth);
         }
 

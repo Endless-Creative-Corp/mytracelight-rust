@@ -6,7 +6,9 @@ use std::sync::Arc;
 use mytracelight_core::protocol::client_report::Reason;
 use mytracelight_core::protocol::{EnvelopeItem, Event};
 use mytracelight_core::test::TestTransport;
-use mytracelight_core::{Client, ClientOptions, Envelope, Hub, Integration, Scope, TransactionContext};
+use mytracelight_core::{
+    Client, ClientOptions, Envelope, Hub, Integration, Scope, TransactionContext,
+};
 
 struct DroppingIntegration;
 
@@ -123,7 +125,8 @@ fn client_report_records_unsampled_transaction_and_spans() {
     Hub::run(
         Arc::new(Hub::new(Some(client.clone()), Arc::new(Default::default()))),
         || {
-            let transaction = mytracelight_core::start_transaction(TransactionContext::new("tx", "op"));
+            let transaction =
+                mytracelight_core::start_transaction(TransactionContext::new("tx", "op"));
             transaction.start_child("child", "one").finish();
             transaction.start_child("child", "two").finish();
             transaction.finish();
@@ -181,7 +184,8 @@ fn disabled_tracing_does_not_record_span_cap_report() {
     Hub::run(
         Arc::new(Hub::new(Some(client.clone()), Arc::new(Default::default()))),
         || {
-            let transaction = mytracelight_core::start_transaction(TransactionContext::new("tx", "op"));
+            let transaction =
+                mytracelight_core::start_transaction(TransactionContext::new("tx", "op"));
             for _ in 0..=MAX_SPANS {
                 transaction.start_child("child", "kept").finish();
             }
@@ -212,7 +216,8 @@ fn client_report_records_transaction_span_cap_drop() {
     Hub::run(
         Arc::new(Hub::new(Some(client.clone()), Arc::new(Default::default()))),
         || {
-            let transaction = mytracelight_core::start_transaction(TransactionContext::new("tx", "op"));
+            let transaction =
+                mytracelight_core::start_transaction(TransactionContext::new("tx", "op"));
             for _ in 0..=MAX_SPANS {
                 transaction.start_child("child", "kept").finish();
             }

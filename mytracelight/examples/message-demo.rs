@@ -11,5 +11,8 @@ fn main() {
         scope.set_tag("foo", "bar");
     });
 
-    mytracelight::capture_message("This is recorded as a warning now", mytracelight::Level::Warning);
+    mytracelight::capture_message(
+        "This is recorded as a warning now",
+        mytracelight::Level::Warning,
+    );
 }

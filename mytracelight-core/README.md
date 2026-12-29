@@ -18,7 +18,7 @@ a large set of integrations for various third-party libraries.
 
 ## Core Concepts
 
-This crate follows the [Unified API] guidelines and is centered around
+This crate follows the Unified API guidelines and is centered around
 the concepts of [`Client`], [`Hub`] and [`Scope`], as well as the extension
 points via the [`Integration`], [`Transport`] and [`TransportFactory`] traits.
 
@@ -98,11 +98,12 @@ functionality.
 
 [MyTraceLight]: https://mytracelight.my.id/
 [`mytracelight`]: https://crates.io/crates/mytracelight
-[Unified API]: https://docs.mytracelight.my.id/develop/sdk/unified-api/
 [`test`]: https://docs.rs/mytracelight-core/0.49.6/mytracelight_core/test/index.html
 
 ## Resources
 
-License: MIT
+- [MyTraceLight Rust SDK documentation](https://app.mytracelight.my.id/docs/platforms/rust)
 
-- Follow [@mytracelight](https://x.com/mytracelight) on X for updates.
+## License
+
+Licensed under the MIT License. See LICENSE for copyright notices.

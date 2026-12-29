@@ -235,7 +235,8 @@ fn test_set_transaction() {
 #[cfg(feature = "logs")]
 #[test]
 fn test_tracing_logs() {
-    let mytracelight_layer = mytracelight_tracing::layer().event_filter(|_| mytracelight_tracing::EventFilter::Log);
+    let mytracelight_layer =
+        mytracelight_tracing::layer().event_filter(|_| mytracelight_tracing::EventFilter::Log);
 
     let _dispatcher = tracing_subscriber::registry()
         .with(mytracelight_layer)
@@ -330,9 +331,9 @@ fn test_tracing_log_floating_point_field() {
     let item = envelopes[0].items().next().expect("expected envelope item");
 
     match item {
-        mytracelight::protocol::EnvelopeItem::ItemContainer(mytracelight::protocol::ItemContainer::Logs(
-            logs,
-        )) => {
+        mytracelight::protocol::EnvelopeItem::ItemContainer(
+            mytracelight::protocol::ItemContainer::Logs(logs),
+        ) => {
             assert_eq!(logs.len(), 1);
             assert_eq!(
                 logs[0].attributes.get("floating_point").unwrap().clone(),

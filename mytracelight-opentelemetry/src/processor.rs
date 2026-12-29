@@ -18,8 +18,8 @@ use opentelemetry::Context;
 use opentelemetry_sdk::error::OTelSdkResult;
 use opentelemetry_sdk::trace::{Span, SpanData, SpanProcessor};
 
-use opentelemetry_sdk::Resource;
 use mytracelight_core::{TracePropagationContext, TransactionContext, TransactionOrSpan};
+use opentelemetry_sdk::Resource;
 
 use crate::converters::{
     convert_span_id, convert_span_kind, convert_span_status, convert_trace_id, convert_value,
@@ -146,8 +146,10 @@ impl SpanProcessor for MyTraceLightSpanProcessor {
                         )
                     }
                 };
-                let tx =
-                    mytracelight_core::start_transaction_with_timestamp(mytracelight_ctx, span_start_timestamp);
+                let tx = mytracelight_core::start_transaction_with_timestamp(
+                    mytracelight_ctx,
+                    span_start_timestamp,
+                );
                 TransactionOrSpan::Transaction(tx)
             }
         };
@@ -201,7 +203,10 @@ impl SpanProcessor for MyTraceLightSpanProcessor {
                     .collect(),
                 ..Default::default()
             };
-            scope.set_context("otel", mytracelight_core::protocol::Context::from(otel_context));
+            scope.set_context(
+                "otel",
+                mytracelight_core::protocol::Context::from(otel_context),
+            );
         });
     }
 }

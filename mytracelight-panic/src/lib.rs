@@ -14,8 +14,6 @@
 //! let integration = mytracelight_panic::PanicIntegration::default().add_extractor(|info| None);
 //! ```
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 #![deny(unsafe_code)]
 
 use std::panic::{self, PanicHookInfo};

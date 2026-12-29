@@ -29,8 +29,7 @@ test = ["client", "release-health"]
 release-health = []
 logs = []
 metrics = []
-# Deprecated no-op features, to be removed in the next breaking release
-# (https://github.com/Endless-Creative-Corp/mytracelight-rust/issues/1386).
+# Deprecated no-op features, to be removed in the next breaking release.
 log = []
 uuid = []
 

@@ -48,10 +48,11 @@ impl TraceContinuationScenario {
         let mytracelight_trace = format!("{incoming_trace_id}-{incoming_parent_span_id}-1");
 
         // Construct the transaction context from headers.
-        let baggage = incoming_org_id.map(|org_id| format!("sentry-org_id={org_id}"));
-        let headers = std::iter::once(("sentry-trace", mytracelight_trace.as_str()))
+        let baggage = incoming_org_id.map(|org_id| format!("mytracelight-org_id={org_id}"));
+        let headers = std::iter::once(("mytracelight-trace", mytracelight_trace.as_str()))
             .chain(baggage.as_deref().map(|baggage| ("baggage", baggage)));
-        let ctx = mytracelight_core::TransactionContext::continue_from_headers("noop", "noop", headers);
+        let ctx =
+            mytracelight_core::TransactionContext::continue_from_headers("noop", "noop", headers);
 
         // Create the hub with options, then start the transaction.
         let hub = Arc::new(Hub::new(
@@ -145,8 +146,9 @@ fn start_transaction_continues_local_span_in_strict_mode() {
     ));
 
     Hub::run(hub, || {
-        let parent =
-            mytracelight_core::start_transaction(mytracelight_core::TransactionContext::new("parent", "test"));
+        let parent = mytracelight_core::start_transaction(
+            mytracelight_core::TransactionContext::new("parent", "test"),
+        );
         let parent_context = parent.get_trace_context();
         let ctx = mytracelight_core::TransactionContext::continue_from_span(
             "continued",

@@ -7,8 +7,7 @@
 # MyTraceLight Rust SDK: mytracelight-types
 
 This crate provides common types for working with the MyTraceLight protocol or the
-MyTraceLight server.  It's used by the MyTraceLight Relay infrastructure as well as the
-rust MyTraceLight client.
+MyTraceLight server.  It's used by the Rust MyTraceLight client.
 
 Most of the types in this crate are serializable in one form or another.
 The types in the `protocol` module are generally really only serializable
@@ -42,6 +41,8 @@ let event = v7::Event {
 
 ## Resources
 
-License: MIT
+- [MyTraceLight Rust SDK documentation](https://app.mytracelight.my.id/docs/platforms/rust)
 
-- Follow [@mytracelight](https://x.com/mytracelight) on X for updates.
+## License
+
+Licensed under the MIT License. See LICENSE for copyright notices.

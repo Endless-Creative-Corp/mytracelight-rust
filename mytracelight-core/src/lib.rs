@@ -10,7 +10,7 @@
 //!
 //! # Core Concepts
 //!
-//! This crate follows the [Unified API] guidelines and is centered around
+//! This crate follows the Unified API guidelines and is centered around
 //! the concepts of [`Client`], [`Hub`] and [`Scope`], as well as the extension
 //! points via the [`Integration`], [`Transport`] and [`TransportFactory`] traits.
 //!
@@ -96,11 +96,7 @@
 //!
 //! [MyTraceLight]: https://mytracelight.my.id/
 //! [`mytracelight`]: https://crates.io/crates/mytracelight
-//! [Unified API]: https://docs.mytracelight.my.id/develop/sdk/unified-api/
 //! [`test`]: test/index.html
-
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 
 // macros; these need to be first to be used by other modules
 #[macro_use]
@@ -153,9 +149,7 @@ pub use crate::clientoptions::MaxRequestBodySize;
 #[cfg(feature = "client")]
 pub use crate::{client::Client, hub_impl::SwitchGuard as HubSwitchGuard};
 
-/// Types which enable transports to capture [client reports] to report lost data to MyTraceLight.
-///
-/// [client reports]: https://docs.mytracelight.my.id/develop/sdk/telemetry/client-reports/
+/// Types which enable transports to capture client reports to report lost data to MyTraceLight.
 #[cfg(feature = "client")]
 pub mod client_report {
     pub use crate::client::client_reports::{Recorder, TransportLossReason as Reason};

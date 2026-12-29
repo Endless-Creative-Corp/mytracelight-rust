@@ -2,13 +2,13 @@
 
 mod shared;
 
+use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 use opentelemetry::{
     global,
     trace::{Status, TraceContextExt, Tracer, TracerProvider},
     KeyValue,
 };
 use opentelemetry_sdk::trace::SdkTracerProvider;
-use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 
 #[test]
 fn test_captures_transaction_with_nested_spans() {

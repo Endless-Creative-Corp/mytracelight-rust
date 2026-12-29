@@ -105,7 +105,8 @@ impl ErrorLayer {
     where
         S: Subscriber + for<'a> LookupSpan<'a>,
     {
-        let mytracelight_event = event_from_event_impl(event, self.with_span_attributes.then_some(&ctx));
+        let mytracelight_event =
+            event_from_event_impl(event, self.with_span_attributes.then_some(&ctx));
         self.capture(mytracelight_event);
     }
 }

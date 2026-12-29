@@ -2,13 +2,13 @@
 
 mod shared;
 
+use mytracelight_core::protocol::Transaction;
+use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 use opentelemetry::{
     global,
     trace::{Tracer, TracerProvider},
 };
 use opentelemetry_sdk::trace::SdkTracerProvider;
-use mytracelight_core::protocol::Transaction;
-use mytracelight_opentelemetry::{MyTraceLightPropagator, MyTraceLightSpanProcessor};
 
 #[test]
 fn test_associates_event_with_span() {
@@ -45,11 +45,15 @@ fn test_associates_event_with_span() {
             match item {
                 mytracelight::protocol::EnvelopeItem::Event(event) => {
                     trace_id_from_event = event.contexts.get("trace").and_then(|c| match c {
-                        mytracelight::protocol::Context::Trace(trace) => Some(trace.trace_id.to_string()),
+                        mytracelight::protocol::Context::Trace(trace) => {
+                            Some(trace.trace_id.to_string())
+                        }
                         _ => unreachable!(),
                     });
                     span_id_from_event = event.contexts.get("trace").and_then(|c| match c {
-                        mytracelight::protocol::Context::Trace(trace) => Some(trace.span_id.to_string()),
+                        mytracelight::protocol::Context::Trace(trace) => {
+                            Some(trace.span_id.to_string())
+                        }
                         _ => unreachable!(),
                     });
                 }

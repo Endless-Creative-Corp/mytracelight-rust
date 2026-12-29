@@ -446,7 +446,10 @@ mod test {
     #[cfg(feature = "protocol")]
     #[test]
     fn test_dsn_org_id_ignores_host_with_extra_segment() {
-        assert_org_id("https://username@o123.ingest.de.mytracelight.my.id.com/42", None);
+        assert_org_id(
+            "https://username@o123.ingest.de.mytracelight.my.id.com/42",
+            None,
+        );
     }
 
     #[test]

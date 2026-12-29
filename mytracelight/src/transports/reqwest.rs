@@ -1,8 +1,8 @@
 use std::time::Duration;
 
-use reqwest::{header as ReqwestHeaders, Client as ReqwestClient, Proxy, StatusCode};
 use mytracelight_core::client_report::Reason as LossReason;
 use mytracelight_core::TransportOptions;
+use reqwest::{header as ReqwestHeaders, Client as ReqwestClient, Proxy, StatusCode};
 
 use super::{
     tokio_thread::{TransportThread, TransportThreadOptions},
@@ -134,7 +134,10 @@ impl ReqwestHttpTransport {
                         .record_lost_data(&envelope, LossReason::InternalError);
                 })
                 .expect("envelope should serialize successfully");
-            let request = client.post(&url).header("X-Sentry-Auth", &auth).body(body);
+            let request = client
+                .post(&url)
+                .header("X-MyTraceLight-Auth", &auth)
+                .body(body);
 
             let client_report_recorder = send_fn_client_report_recorder.clone();
 
@@ -146,7 +149,7 @@ impl ReqwestHttpTransport {
                         let headers = response.headers();
 
                         if let Some(mytracelight_header) = headers
-                            .get("x-sentry-rate-limits")
+                            .get("x-mytracelight-rate-limits")
                             .and_then(|x| x.to_str().ok())
                         {
                             rl.update_from_mytracelight_header(mytracelight_header);
@@ -164,7 +167,10 @@ impl ReqwestHttpTransport {
                         let is_payload_too_large = response_status == HTTP_PAYLOAD_TOO_LARGE;
                         match response.text().await {
                             Err(err) => {
-                                mytracelight_debug!("Failed to read mytracelight response: {}", err);
+                                mytracelight_debug!(
+                                    "Failed to read mytracelight response: {}",
+                                    err
+                                );
                             }
                             Ok(text) => {
                                 mytracelight_debug!("Get response: `{}`", text);

@@ -3,9 +3,6 @@
 //! Exposes functions to capture, process and convert/parse stacktraces, as well
 //! as integrations to process event stacktraces.
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
-
 mod integration;
 mod parse;
 mod process;

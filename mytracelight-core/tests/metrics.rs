@@ -286,7 +286,9 @@ fn metrics_span_id_from_active_span() {
             let transaction_ctx = TransactionContext::new("test transaction", "test");
             expected_span_id = Some(transaction_ctx.span_id());
             let transaction = mytracelight_core::start_transaction(transaction_ctx);
-            mytracelight_core::configure_scope(|scope| scope.set_span(Some(transaction.clone().into())));
+            mytracelight_core::configure_scope(|scope| {
+                scope.set_span(Some(transaction.clone().into()))
+            });
             metrics::counter("test", 1).capture();
             transaction.finish();
         },
@@ -326,10 +328,10 @@ fn default_attributes_attached() {
     let metric = extract_single_metric(envelopes).expect("expected a single-metric envelope");
 
     let expected_attributes = [
-        ("sentry.environment", "test-env"),
-        ("sentry.release", "1.0.0"),
-        ("sentry.sdk.name", "mytracelight.rust"),
-        ("sentry.sdk.version", env!("CARGO_PKG_VERSION")),
+        ("mytracelight.environment", "test-env"),
+        ("mytracelight.release", "1.0.0"),
+        ("mytracelight.sdk.name", "mytracelight.rust"),
+        ("mytracelight.sdk.version", env!("CARGO_PKG_VERSION")),
         ("server.address", "test-server"),
     ]
     .into_iter()
@@ -350,8 +352,8 @@ fn optional_default_attributes_omitted_when_not_configured() {
 
     let expected_attributes = [
         // Importantly, no other attributes should be set.
-        ("sentry.sdk.name", "mytracelight.rust"),
-        ("sentry.sdk.version", env!("CARGO_PKG_VERSION")),
+        ("mytracelight.sdk.name", "mytracelight.rust"),
+        ("mytracelight.sdk.version", env!("CARGO_PKG_VERSION")),
     ]
     .into_iter()
     .map(|(attribute, value)| (attribute.into(), value.into()))
@@ -368,7 +370,7 @@ fn default_attributes_do_not_overwrite_explicit() {
     let envelopes = test::with_captured_envelopes_options(
         || {
             metrics::counter("test", 1)
-                .attribute("sentry.environment", "custom-env")
+                .attribute("mytracelight.environment", "custom-env")
                 .capture();
         },
         options,
@@ -377,10 +379,10 @@ fn default_attributes_do_not_overwrite_explicit() {
 
     let expected_attributes = [
         // Check the environment is the one set directly on the metric
-        ("sentry.environment", "custom-env"),
+        ("mytracelight.environment", "custom-env"),
         // The other default attributes also stay
-        ("sentry.sdk.name", "mytracelight.rust"),
-        ("sentry.sdk.version", env!("CARGO_PKG_VERSION")),
+        ("mytracelight.sdk.name", "mytracelight.rust"),
+        ("mytracelight.sdk.version", env!("CARGO_PKG_VERSION")),
     ]
     .into_iter()
     .map(|(attribute, value)| (attribute.into(), value.into()))
@@ -412,8 +414,8 @@ fn user_attributes_absent_without_send_default_pii() {
 
     let expected_attributes = [
         // Note the lack of user attributes, despite setting them on the scope.
-        ("sentry.sdk.name", "mytracelight.rust"),
-        ("sentry.sdk.version", env!("CARGO_PKG_VERSION")),
+        ("mytracelight.sdk.name", "mytracelight.rust"),
+        ("mytracelight.sdk.version", env!("CARGO_PKG_VERSION")),
     ]
     .into_iter()
     .map(|(attribute, value)| (attribute.into(), value.into()))
@@ -445,8 +447,8 @@ fn metric_user_attributes_from_scope_are_applied_with_send_default_pii() {
     let metric = extract_single_metric(envelopes).expect("expected a single-metric envelope");
 
     let expected_attributes = [
-        ("sentry.sdk.name", "mytracelight.rust"),
-        ("sentry.sdk.version", env!("CARGO_PKG_VERSION")),
+        ("mytracelight.sdk.name", "mytracelight.rust"),
+        ("mytracelight.sdk.version", env!("CARGO_PKG_VERSION")),
         ("user.id", "uid-123"),
         ("user.name", "testuser"),
         ("user.email", "test@example.com"),
@@ -484,8 +486,8 @@ fn metric_user_attributes_do_not_overwrite_explicit() {
     let metric = extract_single_metric(envelopes).expect("expected a single-metric envelope");
 
     let expected_attributes = [
-        ("sentry.sdk.name", "mytracelight.rust"),
-        ("sentry.sdk.version", env!("CARGO_PKG_VERSION")),
+        ("mytracelight.sdk.name", "mytracelight.rust"),
+        ("mytracelight.sdk.version", env!("CARGO_PKG_VERSION")),
         ("user.id", "explicit-uid"),
         ("user.name", "explicit-user"),
     ]

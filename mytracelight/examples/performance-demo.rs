@@ -14,8 +14,10 @@ fn main() {
             .debug(true),
     );
 
-    let transaction =
-        mytracelight::start_transaction(mytracelight::TransactionContext::new("transaction", "root span"));
+    let transaction = mytracelight::start_transaction(mytracelight::TransactionContext::new(
+        "transaction",
+        "root span",
+    ));
     let tx_request = Request {
         url: Some("https://honk.beep".parse().unwrap()),
         method: Some("GET".to_string()),

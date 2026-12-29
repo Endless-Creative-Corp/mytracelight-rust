@@ -12,7 +12,9 @@ use tracing_subscriber::registry::LookupSpan;
 
 use super::span_guard_stack::SpanGuardStack;
 use crate::converters::FieldVisitor;
-use crate::{MYTRACELIGHT_NAME_FIELD, MYTRACELIGHT_OP_FIELD, MYTRACELIGHT_TRACE_FIELD, TAGS_PREFIX};
+use crate::{
+    MYTRACELIGHT_NAME_FIELD, MYTRACELIGHT_OP_FIELD, MYTRACELIGHT_TRACE_FIELD, TAGS_PREFIX,
+};
 
 /// Captures tracing spans as MyTraceLight transactions and spans.
 ///
@@ -122,22 +124,25 @@ where
             None => return,
         };
 
-        let (data, mytracelight_name, mytracelight_op, mytracelight_trace) = extract_span_data(attrs);
+        let (data, mytracelight_name, mytracelight_op, mytracelight_trace) =
+            extract_span_data(attrs);
         let mytracelight_name = mytracelight_name.as_deref().unwrap_or_else(|| span.name());
-        let mytracelight_op =
-            mytracelight_op.unwrap_or_else(|| format!("{}::{}", span.metadata().target(), span.name()));
+        let mytracelight_op = mytracelight_op
+            .unwrap_or_else(|| format!("{}::{}", span.metadata().target(), span.name()));
 
         let hub = Hub::current();
         let parent_mytracelight_span = hub.configure_scope(|scope| scope.get_span());
 
         let mut mytracelight_span: TransactionOrSpan = match &parent_mytracelight_span {
-            Some(parent) => parent.start_child(&mytracelight_op, mytracelight_name).into(),
+            Some(parent) => parent
+                .start_child(&mytracelight_op, mytracelight_name)
+                .into(),
             None => {
                 let ctx = if let Some(trace_header) = mytracelight_trace {
                     mytracelight_core::TransactionContext::continue_from_headers(
                         mytracelight_name,
                         &mytracelight_op,
-                        [("sentry-trace", trace_header.as_str())],
+                        [("mytracelight-trace", trace_header.as_str())],
                     )
                 } else {
                     mytracelight_core::TransactionContext::new(mytracelight_name, &mytracelight_op)
@@ -152,7 +157,10 @@ where
         set_default_attributes(&mut mytracelight_span, span.metadata());
 
         let mut extensions = span.extensions_mut();
-        extensions.insert(MyTraceLightSpanData { mytracelight_span, hub });
+        extensions.insert(MyTraceLightSpanData {
+            mytracelight_span,
+            hub,
+        });
     }
 
     /// Sets the entered span as *current* mytracelight span.
@@ -209,7 +217,9 @@ where
         };
 
         let mut extensions = span.extensions_mut();
-        let MyTraceLightSpanData { mytracelight_span, .. } = match extensions.remove::<MyTraceLightSpanData>() {
+        let MyTraceLightSpanData {
+            mytracelight_span, ..
+        } = match extensions.remove::<MyTraceLightSpanData>() {
             Some(data) => data,
             None => return,
         };
@@ -240,13 +250,13 @@ where
                 _ => None,
             });
 
-        let mytracelight_op = data
-            .json_values
-            .remove(MYTRACELIGHT_OP_FIELD)
-            .and_then(|v| match v {
-                Value::String(s) => Some(s),
-                _ => None,
-            });
+        let mytracelight_op =
+            data.json_values
+                .remove(MYTRACELIGHT_OP_FIELD)
+                .and_then(|v| match v {
+                    Value::String(s) => Some(s),
+                    _ => None,
+                });
 
         // `mytracelight.trace` cannot be applied retroactively
         data.json_values.remove(MYTRACELIGHT_TRACE_FIELD);
@@ -263,7 +273,7 @@ where
 }
 
 fn set_default_attributes(span: &mut TransactionOrSpan, metadata: &Metadata<'_>) {
-    span.set_data("sentry.tracing.target", metadata.target().into());
+    span.set_data("mytracelight.tracing.target", metadata.target().into());
 
     if let Some(module) = metadata.module_path() {
         span.set_data("code.module.name", module.into());
@@ -294,14 +304,18 @@ fn extract_span_data(
         visitor.json_values
     });
 
-    let name = json_values.remove(MYTRACELIGHT_NAME_FIELD).and_then(|v| match v {
-        Value::String(s) => Some(s),
-        _ => None,
-    });
-    let op = json_values.remove(MYTRACELIGHT_OP_FIELD).and_then(|v| match v {
-        Value::String(s) => Some(s),
-        _ => None,
-    });
+    let name = json_values
+        .remove(MYTRACELIGHT_NAME_FIELD)
+        .and_then(|v| match v {
+            Value::String(s) => Some(s),
+            _ => None,
+        });
+    let op = json_values
+        .remove(MYTRACELIGHT_OP_FIELD)
+        .and_then(|v| match v {
+            Value::String(s) => Some(s),
+            _ => None,
+        });
     let mytracelight_trace = json_values
         .remove(MYTRACELIGHT_TRACE_FIELD)
         .and_then(|v| match v {

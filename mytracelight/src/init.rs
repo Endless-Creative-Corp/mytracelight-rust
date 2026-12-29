@@ -107,7 +107,9 @@ where
     if let Some(dsn) = client.dsn() {
         mytracelight_debug!("enabled mytracelight client for DSN {}", dsn);
     } else {
-        mytracelight_debug!("initialized disabled mytracelight client due to disabled or invalid DSN");
+        mytracelight_debug!(
+            "initialized disabled mytracelight client due to disabled or invalid DSN"
+        );
     }
     #[cfg(feature = "release-health")]
     if auto_session_tracking && session_mode == SessionMode::Application {

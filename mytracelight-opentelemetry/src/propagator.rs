@@ -14,16 +14,16 @@
 
 use std::sync::LazyLock;
 
+use mytracelight_core::TracePropagationContext;
 use opentelemetry::{
     propagation::{text_map_propagator::FieldIter, Extractor, Injector, TextMapPropagator},
     trace::TraceContextExt,
     Context, SpanId, TraceId,
 };
-use mytracelight_core::TracePropagationContext;
 
 use crate::converters::{convert_span_id, convert_trace_id};
 
-const MYTRACELIGHT_TRACE_KEY: &str = "sentry-trace";
+const MYTRACELIGHT_TRACE_KEY: &str = "mytracelight-trace";
 
 // list of headers used in the inject operation
 static MYTRACELIGHT_PROPAGATOR_FIELDS: LazyLock<[String; 1]> =
@@ -59,7 +59,10 @@ impl TextMapPropagator for MyTraceLightPropagator {
         let trace_context =
             TracePropagationContext::new(convert_trace_id(&trace_id), convert_span_id(&span_id))
                 .with_sampled(sampled);
-        injector.set(MYTRACELIGHT_TRACE_KEY, trace_context.mytracelight_trace_header());
+        injector.set(
+            MYTRACELIGHT_TRACE_KEY,
+            trace_context.mytracelight_trace_header(),
+        );
     }
 
     fn extract_with_context(&self, ctx: &Context, extractor: &dyn Extractor) -> Context {

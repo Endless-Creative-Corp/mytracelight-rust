@@ -1,5 +1,7 @@
 use httpdate::parse_http_date;
-use mytracelight_core::client_report::{Reason as ClientReportReason, Recorder as ClientReportRecorder};
+use mytracelight_core::client_report::{
+    Reason as ClientReportReason, Recorder as ClientReportRecorder,
+};
 use mytracelight_core::protocol::EnvelopeFilterCallbacks;
 use std::time::{Duration, SystemTime};
 
@@ -42,7 +44,7 @@ impl RateLimiter {
         self.global.update(new_time);
     }
 
-    /// Updates the RateLimiter with information from a `X-Sentry-Rate-Limits` header.
+    /// Updates the RateLimiter with information from a `X-MyTraceLight-Rate-Limits` header.
     pub fn update_from_mytracelight_header(&mut self, header: &str) {
         // <rate-limit> = (<group>,)+
         // <group> = <time>:(<category>;)+:<scope>(:<reason>)?

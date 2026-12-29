@@ -30,7 +30,7 @@ impl Hub {
 ///
 /// Creates an event from the given error and sends it to the current hub.
 /// A chain of errors will be resolved as well, and sorted oldest to newest, as
-/// described in the [mytracelight event payloads].
+/// the event protocol requires.
 ///
 /// # Examples
 ///
@@ -45,8 +45,6 @@ impl Hub {
 /// assert_eq!(captured_event.exception.len(), 1);
 /// assert_eq!(&captured_event.exception[0].ty, "ParseIntError");
 /// ```
-///
-/// [mytracelight event payloads]: https://docs.mytracelight.my.id/develop/sdk/event-payloads/exception/
 pub fn capture_error<E: Error + ?Sized>(error: &E) -> Uuid {
     Hub::with_active(|hub| hub.capture_error(error))
 }
@@ -54,7 +52,7 @@ pub fn capture_error<E: Error + ?Sized>(error: &E) -> Uuid {
 /// Create a mytracelight `Event` from a `std::error::Error`.
 ///
 /// A chain of errors will be resolved as well, and sorted oldest to newest, as
-/// described in the [mytracelight event payloads].
+/// the event protocol requires.
 ///
 /// # Examples
 ///
@@ -77,8 +75,6 @@ pub fn capture_error<E: Error + ?Sized>(error: &E) -> Uuid {
 /// assert_eq!(&event.exception[1].ty, "OuterError");
 /// assert_eq!(event.exception[1].value, Some("outer".into()));
 /// ```
-///
-/// [mytracelight event payloads]: https://docs.mytracelight.my.id/develop/sdk/event-payloads/exception/
 pub fn event_from_error<E: Error + ?Sized>(err: &E) -> Event<'static> {
     let mut exceptions = vec![exception_from_error(err)];
 
@@ -148,7 +144,9 @@ fn test_parse_type_from_debug() {
 
     let err = format!(
         "{:?}",
-        mytracelight_types::ParseDsnError::from(mytracelight_types::ParseProjectIdError::EmptyValue)
+        mytracelight_types::ParseDsnError::from(
+            mytracelight_types::ParseProjectIdError::EmptyValue
+        )
     );
     assert_eq!(parse(&err), "InvalidProjectId");
 

@@ -9,18 +9,18 @@ use tracing_subscriber::prelude::*;
 #[tracing::instrument(fields(
     some = "value",
     mytracelight.name = "updated name",
-    sentry.op = "updated op",
+    mytracelight.op = "updated op",
 ))]
 fn test_fun_record_on_creation() {}
 
 #[tracing::instrument(fields(
     some = "value",
     mytracelight.name = tracing::field::Empty,
-    sentry.op = tracing::field::Empty,
+    mytracelight.op = tracing::field::Empty,
 ))]
 fn test_fun_record_later() {
     tracing::Span::current().record("mytracelight.name", "updated name");
-    tracing::Span::current().record("sentry.op", "updated op");
+    tracing::Span::current().record("mytracelight.op", "updated op");
 }
 
 #[test]

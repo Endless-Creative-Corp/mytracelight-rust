@@ -7,7 +7,9 @@
 #[test]
 fn test_log_combined_filters() {
     let logger = mytracelight_log::MyTraceLightLogger::new().filter(|md| match md.level() {
-        log::Level::Error => mytracelight_log::LogFilter::Breadcrumb | mytracelight_log::LogFilter::Event,
+        log::Level::Error => {
+            mytracelight_log::LogFilter::Breadcrumb | mytracelight_log::LogFilter::Event
+        }
         log::Level::Warn => mytracelight_log::LogFilter::Event,
         _ => mytracelight_log::LogFilter::Ignore,
     });

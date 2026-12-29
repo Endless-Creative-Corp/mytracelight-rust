@@ -82,9 +82,6 @@ fn is_false(val: &bool) -> bool {
 }
 
 /// A Release Health Session.
-///
-/// Refer to the [Sessions](https://docs.mytracelight.my.id/develop/sdk/sessions/) documentation
-/// for more details.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SessionUpdate<'a> {
     /// The session identifier.

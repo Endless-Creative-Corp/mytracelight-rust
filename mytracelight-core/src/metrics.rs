@@ -1,21 +1,15 @@
 //! APIs for creating and capturing metrics.
 //!
-//! With [MyTraceLight's Application Metrics], you can record [counters], [gauges], and
-//! [distributions] from application code. This module is available when the `metrics` feature is
+//! With MyTraceLight's Application Metrics, you can record counters, gauges, and
+//! distributions from application code. This module is available when the `metrics` feature is
 //! enabled. Captured metrics are sent through the current [`Hub`] and are associated with the
-//! current trace and active span when available. The SDK also attaches [default metric attributes].
+//! current trace and active span when available. The SDK also attaches default metric attributes.
 //!
 //! Counters are unitless. Gauges and distributions support units via `unit`.
 //!
 //! For more information, see the [Rust SDK metrics guide].
 //!
-//! [MyTraceLight's Application Metrics]: https://docs.mytracelight.my.id/product/explore/metrics/
-//! [Application Metrics]: https://docs.mytracelight.my.id/product/explore/metrics/
-//! [counters]: https://docs.mytracelight.my.id/product/explore/metrics/#counters
-//! [gauges]: https://docs.mytracelight.my.id/product/explore/metrics/#gauges
-//! [distributions]: https://docs.mytracelight.my.id/product/explore/metrics/#distributions
-//! [default metric attributes]: https://docs.mytracelight.my.id/platforms/rust/metrics/#default-attributes
-//! [Rust SDK metrics guide]: https://docs.mytracelight.my.id/platforms/rust/metrics/
+//! [Rust SDK metrics guide]: https://app.mytracelight.my.id/docs/platforms/rust
 //!
 //! # Examples
 //!
@@ -153,10 +147,7 @@ macro_rules! implement_metric_common_methods {
             /// Adds an attribute to the metric.
             ///
             /// Attributes are keys that can be used to filter and group metrics in MyTraceLight. Multiple
-            /// attributes can be chained. We recommend using [MyTraceLight semantic conventions] for key
-            /// values, where applicable.
-            ///
-            /// [MyTraceLight semantic conventions]: https://conventions.sentry.dev/
+            /// attributes can be chained.
             pub fn attribute<K, V>(self, key: K, value: V) -> Self
             where
                 K: Into<Cow<'static, str>>,

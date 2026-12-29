@@ -29,7 +29,7 @@
 //! [`mytracelight::init`]: fn.init.html
 //! [`Hub`]: struct.Hub.html
 //! [examples]: https://github.com/Endless-Creative-Corp/mytracelight-rust/tree/main/mytracelight/examples
-//! [MyTraceLight itself]: https://docs.mytracelight.my.id/platforms/rust
+//! [MyTraceLight itself]: https://app.mytracelight.my.id/docs/platforms/rust
 //!
 //! # Integrations
 //!
@@ -129,8 +129,6 @@
 //! - `tracing`: Enables support for the `tracing` crate and those using it.
 //! - `opentelemetry`: Enables support for the `opentelemetry` and `opentelemetry-sdk` crates.
 
-#![doc(html_favicon_url = "https://mytracelight-brand.storage.googleapis.com/favicon.ico")]
-#![doc(html_logo_url = "https://mytracelight-brand.storage.googleapis.com/mytracelight-glyph-black.png")]
 // Only enables the `doc_cfg` feature when the `doc_cfg` configuration attribute
 // is defined. Used to expose docs for feature-locked integrations, and other
 // feature-gated documentation.

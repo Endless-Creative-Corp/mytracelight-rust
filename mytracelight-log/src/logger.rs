@@ -179,7 +179,9 @@ impl<L: log::Log> log::Log for MyTraceLightLogger<L> {
         for mapping in items {
             match mapping {
                 RecordMapping::Ignore => {}
-                RecordMapping::Breadcrumb(breadcrumb) => mytracelight_core::add_breadcrumb(breadcrumb),
+                RecordMapping::Breadcrumb(breadcrumb) => {
+                    mytracelight_core::add_breadcrumb(breadcrumb)
+                }
                 RecordMapping::Event(event) => {
                     mytracelight_core::capture_event(*event);
                 }
